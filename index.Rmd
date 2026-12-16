@@ -1,0 +1,104 @@
+---
+title: "Introduction to R for Advanced Research Methods (PS6183) "
+description: This GitBook is for the R Workshops
+documentclass: book
+github-repo: ryandonovan93/rintro
+link-citations: yes
+bibliography:
+- book.bib
+- packages.bib
+site: bookdown::bookdown_site
+biblio-style: apalike
+editor_options: 
+  markdown: 
+    wrap: sentence
+---
+
+# **Overview**
+
+**Authors:** Dr Ryan Donovan and Dr Ciara Egan.
+
+This is the textbook for the Advanced Research Methods module (PS6183).
+This textbook will describe how to use R programming language to import, clean, process, and visualise psychological data.
+No prior knowledge of R or any other programming language or statistical software is required to successfully complete this module.
+
+This textbook is still undergoing development and is not the final product.
+Consequently, all textbook materials are used for educational purposes only and should only be shared within the University of Galway's School of Psychology.
+Any issues or errors with the textbook should be reported to Ryan Donovan (ryan.donovan\@universityofgalway.ie).
+
+## What will I learn in R?
+
+In terms of specific R skills, students will learn how to:
+
+-   Import, export, and create datasets.
+
+-   Use basic programming concepts such as data types, functions, and loops.
+
+-   Apply key techniques for data cleaning to enable statistical analysis.
+
+-   Run descriptive and inferential statistics.
+
+-   Create APA-standard graphs.
+
+-   Deal with errors or bugs in R code.
+
+## What will I not learn to do in R?
+
+This is not an exhaustive introduction to R.
+Similar to human languages, programming languages like R are vast and will take years to master.
+After this course, you will still be considered a "newbie" in R.
+But the material covered here will at least provide you a solid foundation, enabling you to pick up further skills as you go on.
+
+This course will teach you data cleaning and wrangling skills that will enable you to wrangle and clean a lot of data collected on Gorilla or Qualtrics.
+But you will not be able to easily handle all data cleaning problems you are likely to find out in the "wild" world of messy data.
+Such datasets can be uniquely messy, and even experienced R programmers will need to bash their head against the desk a few times to figure out a way to clean such datasets in R.
+
+Similarly, do not expect to be fluent in the concepts you learn here after these workshops.
+It takes practice to become fluent. You will need to refer to these materials or look up help repeatedly when coding in R.
+That's normal - so do not be discouraged when it happens.
+
+This textbook mostly uses the tidyverse approach to R.
+The tidyverse is a particular systematic approach to how to write R code (more on that later).
+The other approach would be to use base R.
+This can incite violent debates in R communities on which approach is better.
+We will focus mainly on tidyverse and use some base R.
+
+This textbook does not teach you how to use R Markdown or Quarto.
+R Markdown (and Quarto) is a package in R that enables you to write reproducible and dynamic reports with R that can be converted into Word documents, PDFs, websites, PowerPoint presentations, books, and much more.
+There are a lot of excellent resources available to learn how to use R markdown, but it's far more important to learn how to use R first.
+
+## Why are we learning R?
+
+There are several reasons to learn R.
+
+Firstly, psychological research is increasingly moving towards open-science practices. One of the key principles of open-science is that all aspects of data handling (e,g, data wrangling, pre-processing, processing, and output generation) are done transparently. In contrast to other tools, R enables you to do this. This is not just an abstract ideal; some top-tier journals require that you submit R scripts along with your manuscript.
+If you don't know how to use R or another open-source language (or at least no one in your lab does), then this puts you at a disadvantage.
+The upside to this is that if you do know how to use R, then you will be at an advantage in your future career prospects.
+
+R enables you to import, clean, analyse, and publish manuscripts from R itself.
+You do not have to switch between SPSS, Excel, and Word or any other software.
+You can conduct your statistical analysis directly in R and have that "uploaded" directly to your manuscript.
+In the long run, this will save you significant time and energy.
+
+R is capable of more than statistical analysis.
+You can create websites, documents, and books in R.
+This e-book was developed in R!
+We will talk more in class about the advantages of using R over existing propriety statistical software.
+
+## Where and when will the classes take place?
+
+The sessions will take place in **AMB-G035** (Psychology PC Suite).
+The schedule for the sessions is as follows:
+
+![](img/01_schedule26.png)
+
+## Do I need to bring a laptop to the class?
+
+If you have a laptop that you work on, please bring it.
+That way, we can get R and RStudio installed onto your laptop, and you'll be able to run R outside of the classroom.
+
+If you work with a desktop, don't worry.
+The lab space will have computers that you can sign in and work on and use R.
+
+
++-------------------------------------+-----------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+

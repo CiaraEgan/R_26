@@ -1,0 +1,683 @@
+---
+title: "Week 10 - Data Wrangling Part I"
+format: 
+  html:
+    toc: true
+    toc-depth: 4
+    code-overflow: wrap
+    code-annotations: hover
+  docx:
+    toc: true
+    highlight-style: github
+editor: visual
+---
+
+In this part of the session, we are going to learn how to use key packages and functions that enable you to conduct data cleaning in R.
+
+By the end of this session, you should be capable of the following:
+
+-   Use the functions **`select()`**, **`mutate()`**, **`rename()`**, to perform key operations on columns.
+
+-   Use the functions **`filter()`**, **`arrange()`**, and **`distinct()`** to perform key operations on rows.
+
+-   Understand how to group information and perform calculations on those groupings.
+
+-   Understand how to pipe together functions to enable efficient data cleaning analysis.
+
+## Let's Get Set Up
+
+Let's begin by ensuring your working environment is ready for today's session. Open RStudio or Posit Cloud and complete the following tasks to set everything up.
+
+## Activity 1: Set Up Your Working Directory & R Script for this week
+
+First, create a folder named `week10` inside your course directory and set it as your working directory.
+
+::: {.callout-tip collapse="true"}
+## Reminder on Steps to Set Up Your Working Directory
+
+1.  Click:\
+    **Session → Set Working Directory → Choose Directory**
+
+2.  Navigate to the folder you created for this course (this should be the same folder you used for previous workshops).
+
+3.  Create a new folder called week10 inside this directory.
+
+4.  Select the `week10` folder and click **Open**.
+
+Don't forget to verify your working directory before we get started
+
+You can always check your current working directory by typing in the following command in the console:
+
+```{r}
+getwd()
+```
+:::
+
+Next, we will create our ***first R script*** for today. We will be creating more than one. Call your first script `10-data-wrangling-p1`.
+
+::: {.callout-tip collapse="true"}
+## Reminder on creating an R script
+
+1.  Go to the menu bar and select:\
+    **File → New File → R Script**
+
+    This will open an untitled R script.
+
+2.  To save and name your script, select:
+
+    **File→ Save As**, then enter the name:
+
+    `10-data-wrangling-p1`
+
+    Click **Save**
+:::
+
+## Activity 2: Installing / Loading R Packages
+
+We only need one package for data wrangling - `tidyverse`.
+
+```{r echo = F, warning = F, output = F}
+library(tidyverse)
+```
+
+```{r eval = F}
+library(tidyverse)
+```
+
+**REMEMBER**: If you encounter an error message like "`Error in library(package name): there is no packaged calledpackage name`", you'll need to install the package first by editing the following for your console:
+
+```{r eval=FALSE}
+install.packages("tidyverse") #replace "package name" with the actual package name
+```
+
+## Activity 3: Load in your datasets
+
+In this exercise, we will clean the Flanker Test Dataset, which was collected as part of a study investigating the effect of alcohol consumption on inhibiting incongruent responses (e.g., the flanker effect).
+
+The dataset includes responses from 50 participants, who provided information on their age, gender, and mean Neuroticism scores. Additionally, participants were split into two conditions:
+
+-   Control (no alcohol)
+
+-   Experimental (high alcohol)
+
+### Download the Dataset
+
+Download the file **`flanker.csv`** onto your computer and move it to your `week10` folder.
+
+### Load the Dataset into R
+
+Once you have downloaded the file, load it into R and save it as a dataframe named `df_flanker_raw`:
+
+::: {.callout-tip collapse="true"}
+```{r}
+df_flanker_raw <- read.csv("flanker.csv")
+```
+:::
+
+## Activity 4: Inspect your Data set
+
+The first step after importing a dataset is to check it to ensure that we have imported the correct data. We can do this using the **`head()`** function:
+
+```{r}
+
+head(df_flanker_raw)
+
+```
+
+
+::: {.callout-tip title="What if I want to view the entire dataset?" collapse="true"}
+![You can click on the dataset in the Environment page to view it](images/08-view-entire-dataset.gif){fig-align="center"}
+:::
+
+
+Ouch! Now that is a dataset only a parent could love. Here’s what each column tells us about each participant:
+
+| Column | Description |
+|--------------------------|----------------------------------------------|
+| Private.ID | Experiment ID. |
+| Experiment.Status | Indicates whether the study was published (live) or not (preview) for each participant. |
+| aGe | Participant's age. |
+| status | Indicates whether the participant was in the experiment or control group. |
+| nero3 | Participant's score on the 3rd item from a Neuroticism scale. |
+| net2 | Participant's score on the 2nd item from a Neuroticism scale. |
+| X | An empty column. NA values indicate missing data (Not Available). |
+| X.1 | Another empty column. |
+| neuro5 | Participant's score on the 5th item from a Neuroticism scale. |
+| nationality | Participant's gender. |
+| wlanker_congruent | Participant's average reaction time (ms) on the flanker task when the stimulus/flanker direction was congruent. (An unfortunately suggestive misspelling!) |
+| flanker_incongruent | Participant's average reaction time (ms) on the flanker task when the stimulus/flanker direction was incongruent. |
+| Participant.OS | The operating system the participant used to take the survey. |
+| Local.Timestamp | Timestamp indicating when participants took part in the study. |
+| neuro1 | Participant's score on the 1st item from a Neuroticism scale. |
+| neuro4 | Participant's score on the 4th item from a Neuroticism scale. |
+
+### Issues in the Dataset:
+
+Several issues are evident in this dataset:
+
+1.  **Unnecessary columns:** Variables like `"Local.Timestamp"` and `"Participant.OS"` are not needed for our analysis.
+
+2.  **Misspelled or inconsistent column names:** Columns such as `"Participant.Private.ID"`, `"wlanker_congruent"`, and `"nero3"` are awkwardly named, misspelled, or inconsistent.
+
+3.  **Disorganized column order:** The dataset is not structured optimally—important variables (e.g., Neuroticism items) are scattered throughout.
+
+4.  **Incomplete scoring:** We want to analyse participants' **total Neuroticism scores**, but only have individual item scores.
+
+5.  **Incorrect information:** The `"nationality"` column actually contains participants' gender.
+
+6.  **Unexpected participant count:** The dataset reports **60 participants** instead of the expected **50**.
+
+7.  **Presence of preview data:** The dataset contains responses from both **preview** and **live** study phases. Preview data needs to be removed.
+
+### Key Functions That Will Help You Clean Most Datasets
+
+The following functions, all from the **`tidyverse`** package, will help us clean the `df_flanker_raw` dataset. Each function serves a unique purpose:
+
+| Function | Description |
+|:--------------------------------------------:|:-------------------------|
+| [`select()`](https://dplyr.tidyverse.org/reference/select.html) | Include or exclude certain variables (columns) |
+| [`filter()`](https://dplyr.tidyverse.org/reference/filter.html) | Include or exclude certain observations (rows) |
+| [`mutate()`](https://dplyr.tidyverse.org/reference/mutate.html) | Create new variables (columns) |
+| [`arrange()`](https://dplyr.tidyverse.org/reference/arrange.html) | Change the order of rows |
+| [`disinct()`](https://dplyr.tidyverse.org/articles/base.html?q=distinct#distinct-select-distinctunique-rows) | Select unique observations (rows) / identify duplicate values. |
+| [`rename()`](https://dplyr.tidyverse.org/articles/base.html?q=rename#rename-rename-variables-by-name) | Rename variables (columns) |
+
+We will use each of these functions in this chapter to clean the `df_flanker_raw` dataset—so you'll get plenty of practice!
+
+## Activity 5: Renaming Columns with `rename()`
+
+When cleaning a dataset, one of the first things you should do is identify the columns that you need for your analysis or that contain important information.
+
+In our case, these columns include the **participant's ID** (`Private.ID`), whether they **completed the study or a preview** (`Experiment.Status`), whether they were in the **experimental or control group** (`status`), their **Neuroticism scores** (`neuro1`, `net2`, `nero3`, `neuro4`, `neuro5`), demographic information (`aGe`, `nationality`), and their **reaction times on the flanker trials** (`wlanker_congruent` & `flanker_incongruent`).
+
+The first step is to **rename any awkward or inconsistent column names** to make them easier to work with—because good grief, these names are ugly!
+
+Luckily, we can rename these columns using the `rename()` function.
+
+The syntax for this function is slightly counterintuitive in its order, as it follows this structure:
+
+`rename(dataframe, newcolumnane = oldcolumnname)`
+
+For our dataset, we will rename the relevant columns:
+
+```{r}
+
+df_flanker_renamed <- rename(df_flanker_raw,
+                             ID = Private.ID,
+                             neuro2 = net2,
+                             neuro3 = nero3,
+                             flanker_congruent = wlanker_congruent,
+                             age = aGe,
+                             gender = nationality,
+                             group = status,
+                             experiment_status = Experiment.Status)
+
+
+head(df_flanker_renamed)
+
+```
+
+We can also verify the updated column names in our dataframe by using the `colnames()` function, which will print only the names of the columns in our dataframe:
+
+```{r}
+
+colnames(df_flanker_renamed)
+
+
+```
+
+Either way, we now have clearer and more consistent column names for the data we need.
+
+Next, let's remove the columns that we **do not** need for our analysis.
+
+## Activity 6: Selecting columns with select()
+
+We can use the `select()` function to extract only the columns we need from a dataframe. The syntax for this function is:
+
+The syntax for this function is: `select(dataframe, c(col1name, col2name, col3name))`
+
+For this exercise, we will select only the relevant columns and store them in a new dataframe called `df_flanker_selected`:
+
+```{r}
+
+df_flanker_selected <- select(df_flanker_renamed, c(ID,
+                                                experiment_status,
+                                                group,
+                                                age,
+                                                gender,
+                                                flanker_congruent,
+                                                flanker_incongruent,
+                                                neuro1,
+                                                neuro2,
+                                                neuro3,
+                                                neuro4,
+                                                neuro5))
+
+head(df_flanker_selected)
+
+```
+
+That looks much cleaner already!
+
+You may have noticed that the order of columns in `df_flanker_selected` matches the order in which they were listed inside `select()`. This is a useful feature that allows us to easily reorder our dataframe.
+
+Now, I want you to modify `df_flanker_selected` so that our **dependent variables** (`flanker_congruent` and `flanker_incongruent`) appear immediately **after** the `group` column, before the other variables. The output should look like this:
+
+```{r echo = F}
+
+df_flanker_selected <- select(df_flanker_renamed, c(ID,
+                                                experiment_status,
+                                                group,
+                                                flanker_congruent,
+                                                flanker_incongruent,
+                                                age,
+                                                gender,
+                                                neuro1,
+                                                neuro2,
+                                                neuro3,
+                                                neuro4,
+                                                neuro5))
+
+head(df_flanker_selected)
+
+
+```
+
+::: {.callout-tip collapse="true" title="What if I have lots of columns, do I have to type everything out?" appearance="minimal"}
+When working with large datasets, manually specifying every column can be tedious. Fortunately, `select()` has several shortcuts that make life easier.
+
+## Removing Columns with `-` Operator
+
+If you want to **exclude** specific columns instead of selecting them, use the `-` operator before the column name.
+
+For example, to remove the `gender` column:
+
+```{r}
+
+df_flanker_remove_gender <- select(df_flanker_selected, -c(gender))
+
+colnames(df_flanker_remove_gender)
+
+```
+
+And voilà—`gender` is gone!
+
+Similarly, you can remove multiple columns
+
+```{r}
+
+df_flanker_remove_demographics <- select(df_flanker_selected, -c(gender, age))
+
+colnames(df_flanker_remove_demographics) 
+
+```
+
+## **Selecting Consecutive Columns with `:`**
+
+The `:` operator allows you to select a **range** of columns that are **next to each other**.
+
+For example, to keep only the `ID` column and the **Neuroticism** scale items:
+
+```{r}
+
+df_flanker_select_simultaneous <- select(df_flanker_selected, c(ID, neuro1:neuro5))
+
+head(df_flanker_select_simultaneous)
+
+```
+
+## **Combining `-` (Remove) and `:` (Select a Range)**
+
+You can **combine** both techniques to remove a consecutive range of columns.
+
+For example, to remove `ID`, `age`, and all **Neuroticism** items (`neuro1` to `neuro5`):
+
+```{r}
+
+df_flanker_unselect_simultaneous <- select(df_flanker_selected, -c(ID, age, neuro1:neuro5))
+
+head(df_flanker_unselect_simultaneous)
+
+```
+
+Now, `ID`, `age`, and all Neuroticism-related columns are gone!
+:::
+
+## Activity 7: Creating New Columns using `mutate()`
+
+So far, we have removed unnecessary columns and renamed the remaining ones. However, one key variable is missing.
+
+At the moment, we have *individual item scores* for Neuroticism (`neuro1` to `neuro5`). Since we're not conducting a reliability or factor analysis, we need a **total Neuroticism score** for each participant.
+
+The **`mutate()`** function allows us to *create new columns* by applying operations to existing ones.
+
+The syntax for this function is:
+
+**`mutate(df, new_column_name = instructions on what to do with current columns)`**
+
+Let's use `mutate()` to create a new column called **`neuroticism_total`**, which sums the five Neuroticism items:
+
+```{r}
+
+df_flanker_mutated <- mutate(df_flanker_selected, 
+                    neuroticism_total = neuro1 + neuro2 + neuro3 + neuro4 + neuro5)
+                    #new_col_name = operation on current columns
+
+head(df_flanker_mutated)
+
+df_flanker_mutated$neuroticism_total
+
+```
+
+::: {.callout-tip collapse="true" title="What if I want to calculate the mean?"}
+If we wanted to calculate the **mean** of these items (rather than the total score), we need to ensure that R calculates the **mean per participant** (row-wise) rather than across the entire dataset.
+
+To do this, we use the **`rowMeans()`** function, which calculates the mean **for each row** (i.e., for each participant).
+
+Since `rowMeans()` requires us to specify which columns to use, we must first **select** the relevant columns inside `mutate()`.
+
+Let's save this new variable as **`neuroticism_mean`**:
+
+```{r}
+
+df_flanker_mutated_average <- mutate(df_flanker_mutated, 
+                    #we use `select()` to pick the columns we want
+                    neuroticism_mean = rowMeans(select(df_flanker_mutated, 
+                                                    c(neuro1, neuro2, neuro3,
+                                                      neuro4, neuro5))))
+                    
+
+head(df_flanker_mutated_average)
+
+```
+:::
+
+### Using `.keep` to Remove Unnecessary Columns
+
+If we no longer need the original Neuroticism item scores (`neuro1` to `neuro5`), we can automatically remove them by using the `.keep` argument inside `mutate()`.
+
+The `.keep` argument controls what happens to the original columns:
+
+-   **`.keep = "all"`** (default) → Keeps **all** original columns.
+
+-   **`.keep = "unused"`** → Removes the columns used in the calculation.
+
+-   **`.keep = "none"`** → Removes **all** columns except the newly created one.
+
+Since we only need the **total score**, let's use `.keep = "unused"`
+
+```{r}
+
+df_flanker_mutated_exclusive <- mutate(df_flanker_selected, 
+                    neuroticism_total = neuro1 + neuro2 + neuro3 + neuro4 + neuro5,
+                    .keep = "unused")
+
+head(df_flanker_mutated_exclusive)
+```
+
+This means the original columns (`neuro1` to `neuro5`) have been removed, leaving only the new total score.
+
+Since we no longer need the individual items, we will use this new dataframe moving forward.
+
+## Checking in on our data
+
+We've made significant progress in cleaning our dataset. So far, we have:
+
+-   Removed unnecessary columns
+
+-   Fixed column names and ordering
+
+-   Created new columns for our analysis.
+
+-   Corrected errors in existing columns.
+
+Our dataset is almost ready for analysis!
+
+However, there are still extra participants in our dataset that we need to remove. We expect **50 participants**, but if we check the number of rows, we see that there are actually **62 participants**.
+
+```{r}
+
+nrow(df_flanker_mutated_exclusive)
+
+```
+
+So, where did these extra **12 participants** come from?
+
+If you look at the **`experiment_status`** column in our dataset, you'll notice that it contains **both `preview` and `live` data**. We can use the **`table()`** function to count how many participants contributed to each category:
+
+```{r}
+
+table(df_flanker_mutated_exclusive$experiment_status)
+
+```
+
+The output tells us that **10 of the 12 extra participants** are from preview data. However, we still have **two additional participants** who completed the study under `live` conditions.
+
+Before proceeding, we need to investigate why we have these extra participants in the live condition.
+
+## Activity 8 - Removing Duplicates using `distinct()`
+
+**Why Do We Have Extra Participants?**
+
+In the previous step, we discovered that our dataset contains 12 extra participants instead of the expected 50. While we identified that 10 of these participants were part of the preview phase, there are still two additional participants that we need to investigate.
+
+One possible explanation is that some participants data were accidently duplicated when downloading the dataset.
+
+### Step 1: Identifying Duplicate Rows
+
+The `duplicated()` function checks whether each row in a dataframe is an **exact duplicate** of a previous row.
+
+```{r}
+
+duplicated(df_flanker_mutated_exclusive)
+
+```
+
+The function returns a **logical vector** of `TRUE` and `FALSE` values:
+
+-   `TRUE` means the row is a duplicate.
+
+-   `FALSE` means the row is unique.
+
+Each `TRUE` or `FALSE` corresponds to a row in the dataframe.
+
+If we want to extract and see the duplicated rows, we can follow the syntax we discussed in Chapter 3 about extracting values from a dataframe: **`dataframe[rows_we_want, columns_we_want]`**
+
+```{r}
+
+df_flanker_mutated_exclusive[duplicated(df_flanker_mutated_exclusive), ]
+
+```
+
+From this output, we see that **the participant with ID = `11` has duplicate rows**.
+
+### **Step 2: Removing Duplicate Rows with `distinct()`**
+
+Now that we have identified the duplicated participant, we need to remove them.
+
+The **`distinct()`** function removes any **duplicate rows**, ensuring that only **unique records remain**.
+
+To remove these values we can use the **`distinct()`** function. This function takes in a data frame or a column and only keeps the rows that are unique.
+
+```{r}
+
+df_flanker_distinct <- distinct(df_flanker_mutated_exclusive)
+
+```
+
+To confirm that the duplicate has been removed, we can check the number of participants in each study phase again using `table()`:
+
+```{r}
+
+table(df_flanker_distinct$experiment_status)
+
+```
+
+It looks like we have. We can also double-check this by calling the **`duplicated()`** function again to see if any values return as **`TRUE`**
+
+```{r}
+
+duplicated(df_flanker_distinct)
+
+```
+
+All values are `FALSE`—this confirms that our dataset no longer contains duplicates.
+
+Now that we have removed duplicate participants, our next step is to clean up the `preview` data from our dataset.
+
+## Activity 9 - Selecting Rows using `filter()`
+
+### Removing Rows Using `filter()`
+
+The filter() function allows us to select rows that meet specific conditions while filtering out those that do not. Its syntax follows this structure: **`filter(dataframe, condition)`**, where the condition specifies which rows to retain.
+
+In our dataset, the `experiment_status` column tells us whether a participant was part of the live or preview study. We only want to keep participants who completed the live version of the study and remove all preview data.
+
+We can do this using filter():
+
+```{r}
+
+df_flanker_filtered <- filter(df_flanker_distinct, experiment_status == "live")
+
+```
+
+The condition **`experiment_status == "live"`** instructs R to keep only rows where the `experiment_status` column is `"live"`.
+
+To confirm that we have successfully removed all preview participants, we can use the **`table()`** function:
+
+```{r}
+
+table(df_flanker_filtered$experiment_status)
+
+```
+
+The output now only contains `"live"`, meaning that all `"preview"` data has been successfully removed.
+
+::: {.callout-note title="What if I want to tell R what **not** to select?" collapse="true"}
+We can also **exclude** specific rows using `filter()`.
+
+For example, instead of specifying that we want only `"live"` rows, we could **remove** `"preview"` rows using **`!=`**, which means "not equal to":
+
+```{r}
+
+df_filter_neg <- filter(df_flanker_distinct, experiment_status != "preview")
+
+table(df_filter_neg$experiment_status)
+
+```
+
+Here, **`!=`** tells R to **keep everything except** `"preview"`.
+
+This is especially useful when a column contains multiple values, and it's easier to exclude certain ones rather than specify every value you want to keep.
+:::
+
+Since we have removed the **`preview`** scores from our **`status`** column, do we actually need it anymore? Probably not as it won't be used in our final analysis. So let's remove it using the **`select()`** function and **`-`** operator.
+
+```{r}
+
+df_flanker_filtered <- select(df_flanker_filtered, -c(experiment_status))
+
+head(df_flanker_filtered)
+
+```
+
+### Removing Rows Using Multiple Conditions with `filter()`
+
+We can also use **`filter()`** to check whether rows meet several conditions at the same time. For example, let's look at our columns **`flanker_congruent`** and **`flanker_incongruent`**, which contains participants reaction times (ms).
+
+When cleaning reaction time (RT) data, it's common to remove extreme values that are likely due to accidental premature responses or inattentiveness. The choice of cutoff points depends on the nature of your experiment and the typical response range, but for the sake of our analysis, let's go with the following:
+
+1.  Very fast responses (e.g., under 100 ms) might indicate that a participant anticipated the stimulus or accidentally pressed a button.
+2.  Very slow responses (e.g., over 2000 ms) might suggest that a participant was distracted or inattentive
+
+In this case, we want to remove any participant's data who scored too fast or too slow on either **`flanker_congruent`** OR **`flanker_incongruent`**.
+
+#### Step 1: Checking for Extreme Values
+
+Before filtering, let's first check if any participants **fall outside our thresholds**. We will start by inspecting the **`flanker_congruent`** column.
+
+```{r}
+
+sort(df_flanker_filtered$flanker_congruent)
+
+```
+
+**What are we doing here?**
+
+-   The `sort()` function **sorts** the values from **smallest to largest**, allowing us to quickly see **any extreme values**.
+
+**What do we find?**
+
+-   **Two participants** have reaction times **under 100 ms**.
+
+-   **One participant** has a reaction time of **2000 ms**.
+
+Next, let's check the **`flanker_incongruent`** column.
+
+```{r}
+
+sort(df_flanker_filtered$flanker_incongruent)
+
+
+```
+
+**What do we find?**
+
+-   No participants have **reaction times under 100 ms**.
+
+-   **One participant** has a reaction time of **3000 ms**, which exceeds our **2000 ms** threshold.
+
+#### Step 2: Removing Extreme Values Using `filter()`
+
+Now that we know which values to exclude, we will use **`filter()`** to remove all participants who have:
+
+-   **RTs below 100 ms** in either `flanker_congruent` OR `flanker_incongruent`.
+
+-   **RTs above 2000 ms** in either `flanker_congruent` OR `flanker_incongruent`
+
+```{r}
+
+df_flanker_filtered_ms <- filter(df_flanker_filtered,
+                                 flanker_congruent >= 100 & flanker_congruent <= 2000,
+                                 flanker_incongruent >= 100 & flanker_incongruent <= 2000)
+
+
+```
+
+What the hell is happening here? Let's break down the code
+
+-   **`flanker_congruent >= 100 & flanker_congruent <= 2000`**
+
+    -   Keep rows where `flanker_congruent` is at least 100 ***AND*** at most 2000.
+
+<!-- -->
+
+-   **`flanker_incongruent >= 100 & flanker_incongruent <= 2000`**
+
+    -   Keep rows where `flanker_incongruent` is at least 100 ***AND*** at most 2000.
+
+#### Step 3: Confirming Data Changes
+
+Now let's check how many participants remain after filtering.
+
+```{r}
+
+nrow(df_flanker_filtered_ms)
+
+```
+
+We can see that we have three fewer participants. But in this case, although our sample is smaller, the quality of our data is now more consistent.
+
+## Activity 10: Save your Clean Data
+
+There we have it! We have successfully cleaned our first data frame in R. Well done.
+
+Now that we have successfully cleaned the dataset, let’s **rename it** and **export it** so that we can use it in future analyses.
+
+```{r}
+
+df_flanker_clean <- df_flanker_filtered
+
+write.csv(df_flanker_clean, "df_clean.csv", row.names = F)
+
+```

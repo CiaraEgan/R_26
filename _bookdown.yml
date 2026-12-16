@@ -1,0 +1,16 @@
+book_filename: "rintro_demo"
+rmd_files: ["index.Rmd",
+            "02-rstudio.Rmd",
+            "03-programming-p1.Rmd",
+            "04-programming-p2.Rmd",
+            "05-t-tests.Rmd",
+            "06-correlational.Rmd",
+            "07-regression.Rmd",
+            "09-data-visualisation.Rmd",
+            "10-data-cleaning-p1.Rmd",
+            "11-data-cleaning-p2.Rmd",
+            "appendix_boolean.Rmd"]
+output_dir: "docs"
+language:
+  ui:
+delete_merged_file: true

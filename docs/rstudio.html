@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>2 Getting Started with R and RStudio | Introduction to R for Advanced Research Methods (PS6183)</title>
+  <meta name="description" content="This GitBook is for the R Workshops" />
+  <meta name="generator" content="bookdown 0.41 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="2 Getting Started with R and RStudio | Introduction to R for Advanced Research Methods (PS6183)" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="This GitBook is for the R Workshops" />
+  <meta name="github-repo" content="ryandonovan93/rintro" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="2 Getting Started with R and RStudio | Introduction to R for Advanced Research Methods (PS6183)" />
+  
+  <meta name="twitter:description" content="This GitBook is for the R Workshops" />
+  
+
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="index.html"/>
+<link rel="next" href="programming1.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Introduction to R (University of Galway)</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> <strong>Overview</strong></a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#what-will-i-learn-in-r"><i class="fa fa-check"></i><b>1.1</b> What will I learn in R?</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#what-will-i-not-learn-to-do-in-r"><i class="fa fa-check"></i><b>1.2</b> What will I not learn to do in R?</a></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#why-are-we-learning-r"><i class="fa fa-check"></i><b>1.3</b> Why are we learning R?</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#where-and-when-will-the-classes-take-place"><i class="fa fa-check"></i><b>1.4</b> Where and when will the classes take place?</a></li>
+<li class="chapter" data-level="1.5" data-path="index.html"><a href="index.html#do-i-need-to-bring-a-laptop-to-the-class"><i class="fa fa-check"></i><b>1.5</b> Do I need to bring a laptop to the class?</a></li>
+<li class="chapter" data-level="1.6" data-path="index.html"><a href="index.html#office-hours-and-why-they-are-important-for-everyone-r-support---ryan-donovan."><i class="fa fa-check"></i><b>1.6</b> Office hours and why they are important for everyone (R Support - Ryan Donovan).</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="rstudio.html"><a href="rstudio.html"><i class="fa fa-check"></i><b>2</b> <strong>Getting Started with R and RStudio</strong></a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="rstudio.html"><a href="rstudio.html#what-is-r"><i class="fa fa-check"></i><b>2.1</b> What is R?</a></li>
+<li class="chapter" data-level="2.2" data-path="rstudio.html"><a href="rstudio.html#create-a-posit-cloud-account."><i class="fa fa-check"></i><b>2.2</b> Create a Posit Cloud Account.</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="rstudio.html"><a href="rstudio.html#instructions-for-creating-a-posit-cloud-account"><i class="fa fa-check"></i><b>2.2.1</b> Instructions for Creating a Posit Cloud Account</a></li>
+</ul></li>
+<li class="chapter" data-level="2.3" data-path="rstudio.html"><a href="rstudio.html#downloading-r-on-to-your-computer-personal-laptop-or-desktops-only"><i class="fa fa-check"></i><b>2.3</b> Downloading R on to your Computer (personal laptop or desktops only)</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="rstudio.html"><a href="rstudio.html#installing-r-windows"><i class="fa fa-check"></i><b>2.3.1</b> Installing R (Windows)</a></li>
+<li class="chapter" data-level="2.3.2" data-path="rstudio.html"><a href="rstudio.html#installing-r-mac"><i class="fa fa-check"></i><b>2.3.2</b> Installing R (Mac)</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="rstudio.html"><a href="rstudio.html#install-and-open-rstudio"><i class="fa fa-check"></i><b>2.4</b> Install and Open RStudio</a></li>
+<li class="chapter" data-level="2.5" data-path="rstudio.html"><a href="rstudio.html#creating-an-r-project"><i class="fa fa-check"></i><b>2.5</b> Creating an R Project</a></li>
+<li class="chapter" data-level="2.6" data-path="rstudio.html"><a href="rstudio.html#navigating-rstudio"><i class="fa fa-check"></i><b>2.6</b> Navigating RStudio</a>
+<ul>
+<li class="chapter" data-level="2.6.1" data-path="rstudio.html"><a href="rstudio.html#opening-the-source-pane"><i class="fa fa-check"></i><b>2.6.1</b> Opening the Source Pane</a></li>
+<li class="chapter" data-level="2.6.2" data-path="rstudio.html"><a href="rstudio.html#checking-our-working-directory"><i class="fa fa-check"></i><b>2.6.2</b> Checking our Working Directory</a></li>
+<li class="chapter" data-level="2.6.3" data-path="rstudio.html"><a href="rstudio.html#set_wd"><i class="fa fa-check"></i><b>2.6.3</b> Setting up a new Working Directory</a></li>
+<li class="chapter" data-level="2.6.4" data-path="rstudio.html"><a href="rstudio.html#changing-some-default-settings"><i class="fa fa-check"></i><b>2.6.4</b> Changing some default settings</a></li>
+</ul></li>
+<li class="chapter" data-level="2.7" data-path="rstudio.html"><a href="rstudio.html#writing-our-first-r-code"><i class="fa fa-check"></i><b>2.7</b> Writing our first R Code</a></li>
+<li class="chapter" data-level="2.8" data-path="rstudio.html"><a href="rstudio.html#console-vs-source-script"><i class="fa fa-check"></i><b>2.8</b> Console vs Source Script</a></li>
+<li class="chapter" data-level="2.9" data-path="rstudio.html"><a href="rstudio.html#firstpieceofcode"><i class="fa fa-check"></i><b>2.9</b> Let’s write some statistical code</a>
+<ul>
+<li class="chapter" data-level="2.9.1" data-path="rstudio.html"><a href="rstudio.html#calculating-descriptive-statistics"><i class="fa fa-check"></i><b>2.9.1</b> Calculating Descriptive Statistics</a></li>
+<li class="chapter" data-level="2.9.2" data-path="rstudio.html"><a href="rstudio.html#creating-a-visualisation"><i class="fa fa-check"></i><b>2.9.2</b> Creating a Visualisation</a></li>
+<li class="chapter" data-level="2.9.3" data-path="rstudio.html"><a href="rstudio.html#saving-the-plot"><i class="fa fa-check"></i><b>2.9.3</b> Saving the Plot</a></li>
+<li class="chapter" data-level="2.9.4" data-path="rstudio.html"><a href="rstudio.html#comments"><i class="fa fa-check"></i><b>2.9.4</b> Comments</a></li>
+<li class="chapter" data-level="2.9.5" data-path="rstudio.html"><a href="rstudio.html#why-comments-are-important"><i class="fa fa-check"></i><b>2.9.5</b> Why Comments Are Important</a></li>
+<li class="chapter" data-level="2.9.6" data-path="rstudio.html"><a href="rstudio.html#best-practices-for-comments"><i class="fa fa-check"></i><b>2.9.6</b> Best Practices for Comments</a></li>
+</ul></li>
+<li class="chapter" data-level="2.10" data-path="rstudio.html"><a href="rstudio.html#summary"><i class="fa fa-check"></i><b>2.10</b> Summary</a></li>
+<li class="chapter" data-level="2.11" data-path="rstudio.html"><a href="rstudio.html#glossary"><i class="fa fa-check"></i><b>2.11</b> Glossary</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="programming1.html"><a href="programming1.html"><i class="fa fa-check"></i><b>3</b> <strong>Programming Fundamentals in R (Part I)</strong></a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="programming1.html"><a href="programming1.html#how-to-read-this-chapter"><i class="fa fa-check"></i><b>3.1</b> How to read this chapter</a></li>
+<li class="chapter" data-level="3.2" data-path="programming1.html"><a href="programming1.html#activities"><i class="fa fa-check"></i><b>3.2</b> Activities</a></li>
+<li class="chapter" data-level="3.3" data-path="programming1.html"><a href="programming1.html#using-the-console"><i class="fa fa-check"></i><b>3.3</b> Using the Console</a>
+<ul>
+<li class="chapter" data-level="3.3.1" data-path="programming1.html"><a href="programming1.html#typing-commands-in-the-console"><i class="fa fa-check"></i><b>3.3.1</b> Typing Commands in the Console</a></li>
+<li class="chapter" data-level="3.3.2" data-path="programming1.html"><a href="programming1.html#console-syntax-aka-im-ron-burgundy"><i class="fa fa-check"></i><b>3.3.2</b> Console Syntax (Aka “I’m Ron Burgundy?”)</a></li>
+</ul></li>
+<li class="chapter" data-level="3.4" data-path="programming1.html"><a href="programming1.html#data-types"><i class="fa fa-check"></i><b>3.4</b> Data Types</a></li>
+<li class="chapter" data-level="3.5" data-path="programming1.html"><a href="programming1.html#basic-data-types-in-r"><i class="fa fa-check"></i><b>3.5</b> Basic Data types in R</a>
+<ul>
+<li class="chapter" data-level="3.5.1" data-path="programming1.html"><a href="programming1.html#character"><i class="fa fa-check"></i><b>3.5.1</b> Character</a></li>
+<li class="chapter" data-level="3.5.2" data-path="programming1.html"><a href="programming1.html#numeric-or-double"><i class="fa fa-check"></i><b>3.5.2</b> Numeric (or Double)</a></li>
+<li class="chapter" data-level="3.5.3" data-path="programming1.html"><a href="programming1.html#integer"><i class="fa fa-check"></i><b>3.5.3</b> Integer</a></li>
+<li class="chapter" data-level="3.5.4" data-path="programming1.html"><a href="programming1.html#logical-otherwise-know-as-boolean"><i class="fa fa-check"></i><b>3.5.4</b> Logical (otherwise know as Boolean)</a></li>
+<li class="chapter" data-level="3.5.5" data-path="programming1.html"><a href="programming1.html#data-types---so-what"><i class="fa fa-check"></i><b>3.5.5</b> Data Types - So What?</a></li>
+<li class="chapter" data-level="3.5.6" data-path="programming1.html"><a href="programming1.html#data-type-transformation"><i class="fa fa-check"></i><b>3.5.6</b> Data Type Transformation</a></li>
+</ul></li>
+<li class="chapter" data-level="3.6" data-path="programming1.html"><a href="programming1.html#variables"><i class="fa fa-check"></i><b>3.6</b> Variables</a>
+<ul>
+<li class="chapter" data-level="3.6.1" data-path="programming1.html"><a href="programming1.html#whats-in-a-name-conventions-for-naming-variables"><i class="fa fa-check"></i><b>3.6.1</b> What’s in a name? (Conventions for Naming Variables)</a></li>
+</ul></li>
+<li class="chapter" data-level="3.7" data-path="programming1.html"><a href="programming1.html#data-structures"><i class="fa fa-check"></i><b>3.7</b> Data Structures</a>
+<ul>
+<li class="chapter" data-level="3.7.1" data-path="programming1.html"><a href="programming1.html#vectors"><i class="fa fa-check"></i><b>3.7.1</b> Vectors</a></li>
+<li class="chapter" data-level="3.7.2" data-path="programming1.html"><a href="programming1.html#data-frames"><i class="fa fa-check"></i><b>3.7.2</b> Data frames</a></li>
+</ul></li>
+<li class="chapter" data-level="3.8" data-path="programming1.html"><a href="programming1.html#summary-1"><i class="fa fa-check"></i><b>3.8</b> Summary</a></li>
+<li class="chapter" data-level="3.9" data-path="programming1.html"><a href="programming1.html#glossary-1"><i class="fa fa-check"></i><b>3.9</b> Glossary</a></li>
+<li class="chapter" data-level="3.10" data-path="programming1.html"><a href="programming1.html#variable-name-table"><i class="fa fa-check"></i><b>3.10</b> Variable Name Table</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="programming2.html"><a href="programming2.html"><i class="fa fa-check"></i><b>4</b> <strong>Programming Fundamentals in R (Part II)</strong></a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="programming2.html"><a href="programming2.html#how-to-read-this-chapter-1"><i class="fa fa-check"></i><b>4.1</b> How to read this chapter</a></li>
+<li class="chapter" data-level="4.2" data-path="programming2.html"><a href="programming2.html#activities-1"><i class="fa fa-check"></i><b>4.2</b> Activities</a></li>
+<li class="chapter" data-level="4.3" data-path="programming2.html"><a href="programming2.html#functions"><i class="fa fa-check"></i><b>4.3</b> Functions</a>
+<ul>
+<li class="chapter" data-level="4.3.1" data-path="programming2.html"><a href="programming2.html#the-syntax-for-creating-a-function"><i class="fa fa-check"></i><b>4.3.1</b> <strong>The Syntax for Creating a Function</strong></a></li>
+<li class="chapter" data-level="4.3.2" data-path="programming2.html"><a href="programming2.html#creating-a-simple-function-1-argument"><i class="fa fa-check"></i><b>4.3.2</b> Creating a Simple Function (1-Argument)</a></li>
+<li class="chapter" data-level="4.3.3" data-path="programming2.html"><a href="programming2.html#calling-the-function"><i class="fa fa-check"></i><b>4.3.3</b> <strong>Calling the Function</strong></a></li>
+<li class="chapter" data-level="4.3.4" data-path="programming2.html"><a href="programming2.html#creating-a-multi-argument-function"><i class="fa fa-check"></i><b>4.3.4</b> Creating a Multi-Argument Function</a></li>
+<li class="chapter" data-level="4.3.5" data-path="programming2.html"><a href="programming2.html#some-important-features-about-functions"><i class="fa fa-check"></i><b>4.3.5</b> Some Important Features about Functions</a></li>
+<li class="chapter" data-level="4.3.6" data-path="programming2.html"><a href="programming2.html#how-to-search-for-help-on-functions-in-r"><i class="fa fa-check"></i><b>4.3.6</b> How to Search for Help on Functions in R</a></li>
+<li class="chapter" data-level="4.3.7" data-path="programming2.html"><a href="programming2.html#psa-dont-feel-frustrated"><i class="fa fa-check"></i><b>4.3.7</b> PSA: Don’t Feel Frustrated</a></li>
+</ul></li>
+<li class="chapter" data-level="4.4" data-path="programming2.html"><a href="programming2.html#r-packages"><i class="fa fa-check"></i><b>4.4</b> R Packages</a>
+<ul>
+<li class="chapter" data-level="4.4.1" data-path="programming2.html"><a href="programming2.html#what-are-r-packages"><i class="fa fa-check"></i><b>4.4.1</b> What Are R Packages?</a></li>
+<li class="chapter" data-level="4.4.2" data-path="programming2.html"><a href="programming2.html#installing-and-loading-r-package"><i class="fa fa-check"></i><b>4.4.2</b> Installing and Loading R Package</a></li>
+<li class="chapter" data-level="4.4.3" data-path="programming2.html"><a href="programming2.html#loading-packages"><i class="fa fa-check"></i><b>4.4.3</b> Loading Packages</a></li>
+<li class="chapter" data-level="4.4.4" data-path="programming2.html"><a href="programming2.html#testing-a-package"><i class="fa fa-check"></i><b>4.4.4</b> Testing a Package</a></li>
+<li class="chapter" data-level="4.4.5" data-path="programming2.html"><a href="programming2.html#troubleshooting-common-issues"><i class="fa fa-check"></i><b>4.4.5</b> Troubleshooting Common Issues</a></li>
+<li class="chapter" data-level="4.4.6" data-path="programming2.html"><a href="programming2.html#best-practices-for-installing-and-loading-packages"><i class="fa fa-check"></i><b>4.4.6</b> Best Practices for Installing and Loading Packages</a></li>
+<li class="chapter" data-level="4.4.7" data-path="programming2.html"><a href="programming2.html#summary-2"><i class="fa fa-check"></i><b>4.4.7</b> Summary</a></li>
+</ul></li>
+<li class="chapter" data-level="4.5" data-path="programming2.html"><a href="programming2.html#importing"><i class="fa fa-check"></i><b>4.5</b> Importing and Exporting Data</a>
+<ul>
+<li class="chapter" data-level="4.5.1" data-path="programming2.html"><a href="programming2.html#importing-csv-files."><i class="fa fa-check"></i><b>4.5.1</b> Importing CSV files.</a></li>
+<li class="chapter" data-level="4.5.2" data-path="programming2.html"><a href="programming2.html#exporting-datasets-in-r"><i class="fa fa-check"></i><b>4.5.2</b> Exporting Datasets in R</a></li>
+</ul></li>
+<li class="chapter" data-level="4.6" data-path="programming2.html"><a href="programming2.html#summary-3"><i class="fa fa-check"></i><b>4.6</b> Summary</a></li>
+<li class="chapter" data-level="4.7" data-path="programming2.html"><a href="programming2.html#glossary-2"><i class="fa fa-check"></i><b>4.7</b> Glossary</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="descriptive-statistics-and-t-tests-in-r.html"><a href="descriptive-statistics-and-t-tests-in-r.html"><i class="fa fa-check"></i><b>5</b> <strong>Descriptive Statistics and T-Tests in R</strong></a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="descriptive-statistics-and-t-tests-in-r.html"><a href="descriptive-statistics-and-t-tests-in-r.html#how-to-read-this-chapter-2"><i class="fa fa-check"></i><b>5.1</b> How to read this chapter</a></li>
+<li class="chapter" data-level="5.2" data-path="descriptive-statistics-and-t-tests-in-r.html"><a href="descriptive-statistics-and-t-tests-in-r.html#activities-2"><i class="fa fa-check"></i><b>5.2</b> Activities</a></li>
+<li class="chapter" data-level="5.3" data-path="descriptive-statistics-and-t-tests-in-r.html"><a href="descriptive-statistics-and-t-tests-in-r.html#between-groups-comparisons"><i class="fa fa-check"></i><b>5.3</b> Between-Groups Comparisons</a></li>
+<li class="chapter" data-level="5.4" data-path="descriptive-statistics-and-t-tests-in-r.html"><a href="descriptive-statistics-and-t-tests-in-r.html#descriptive-statistics"><i class="fa fa-check"></i><b>5.4</b> Descriptive Statistics</a>
+<ul>
+<li class="chapter" data-level="5.4.1" data-path="descriptive-statistics-and-t-tests-in-r.html"><a href="descriptive-statistics-and-t-tests-in-r.html#writing-up-the-results-of-an-independent-samples-t-test"><i class="fa fa-check"></i><b>5.4.1</b> Writing up the results of an independent samples t-test</a></li>
+</ul></li>
+<li class="chapter" data-level="5.5" data-path="descriptive-statistics-and-t-tests-in-r.html"><a href="descriptive-statistics-and-t-tests-in-r.html#statistically-comparing-between-2-groups-independent-samples-t-test-unpaired-t-test"><i class="fa fa-check"></i><b>5.5</b> Statistically comparing between 2 groups: Independent samples t-test (unpaired t-test)</a></li>
+<li class="chapter" data-level="5.6" data-path="descriptive-statistics-and-t-tests-in-r.html"><a href="descriptive-statistics-and-t-tests-in-r.html#effect-sizes"><i class="fa fa-check"></i><b>5.6</b> Effect sizes!</a></li>
+<li class="chapter" data-level="5.7" data-path="descriptive-statistics-and-t-tests-in-r.html"><a href="descriptive-statistics-and-t-tests-in-r.html#within-subjects-comparisons"><i class="fa fa-check"></i><b>5.7</b> Within-Subjects Comparisons</a></li>
+<li class="chapter" data-level="5.8" data-path="descriptive-statistics-and-t-tests-in-r.html"><a href="descriptive-statistics-and-t-tests-in-r.html#descriptive-statistics-for-a-paired-samples-t-test"><i class="fa fa-check"></i><b>5.8</b> Descriptive Statistics for a paired-samples t-test</a></li>
+<li class="chapter" data-level="5.9" data-path="descriptive-statistics-and-t-tests-in-r.html"><a href="descriptive-statistics-and-t-tests-in-r.html#power-analyses"><i class="fa fa-check"></i><b>5.9</b> Power analyses</a></li>
+<li class="chapter" data-level="5.10" data-path="descriptive-statistics-and-t-tests-in-r.html"><a href="descriptive-statistics-and-t-tests-in-r.html#power-analysis-for-an-independent-samples-t-test"><i class="fa fa-check"></i><b>5.10</b> Power analysis for an independent samples t-test</a></li>
+<li class="chapter" data-level="5.11" data-path="descriptive-statistics-and-t-tests-in-r.html"><a href="descriptive-statistics-and-t-tests-in-r.html#power-analysis-for-a-paired-samples-t-test"><i class="fa fa-check"></i><b>5.11</b> Power analysis for a paired-samples t-test</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="correlation-in-r.html"><a href="correlation-in-r.html"><i class="fa fa-check"></i><b>6</b> <strong>Correlation in R</strong></a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="correlation-in-r.html"><a href="correlation-in-r.html#how-to-read-this-chapter-3"><i class="fa fa-check"></i><b>6.1</b> How to read this chapter</a></li>
+<li class="chapter" data-level="6.2" data-path="correlation-in-r.html"><a href="correlation-in-r.html#activities-3"><i class="fa fa-check"></i><b>6.2</b> Activities</a></li>
+<li class="chapter" data-level="6.3" data-path="correlation-in-r.html"><a href="correlation-in-r.html#correlations"><i class="fa fa-check"></i><b>6.3</b> Correlations</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="regression-in-r.html"><a href="regression-in-r.html"><i class="fa fa-check"></i><b>7</b> <strong>Regression in R</strong></a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="regression-in-r.html"><a href="regression-in-r.html#how-to-read-this-chapter-4"><i class="fa fa-check"></i><b>7.1</b> How to read this chapter</a></li>
+<li class="chapter" data-level="7.2" data-path="regression-in-r.html"><a href="regression-in-r.html#activities-4"><i class="fa fa-check"></i><b>7.2</b> Activities</a></li>
+<li class="chapter" data-level="7.3" data-path="regression-in-r.html"><a href="regression-in-r.html#linear-regression"><i class="fa fa-check"></i><b>7.3</b> Linear Regression</a></li>
+<li class="chapter" data-level="7.4" data-path="regression-in-r.html"><a href="regression-in-r.html#running-the-linear-regression"><i class="fa fa-check"></i><b>7.4</b> Running the Linear Regression</a></li>
+<li class="chapter" data-level="7.5" data-path="regression-in-r.html"><a href="regression-in-r.html#checking-our-assumptions-for-a-linear-regression"><i class="fa fa-check"></i><b>7.5</b> Checking our assumptions for a Linear Regression</a></li>
+<li class="chapter" data-level="7.6" data-path="regression-in-r.html"><a href="regression-in-r.html#linear-regression-effect-size-and-write-up"><i class="fa fa-check"></i><b>7.6</b> Linear Regression effect size and write-up</a></li>
+<li class="chapter" data-level="7.7" data-path="regression-in-r.html"><a href="regression-in-r.html#multiple-regression"><i class="fa fa-check"></i><b>7.7</b> Multiple Regression</a></li>
+<li class="chapter" data-level="7.8" data-path="regression-in-r.html"><a href="regression-in-r.html#checking-our-assumptions-for-a-multiple-regression"><i class="fa fa-check"></i><b>7.8</b> Checking our assumptions for a Multiple Regression</a></li>
+<li class="chapter" data-level="7.9" data-path="regression-in-r.html"><a href="regression-in-r.html#multiple-regression-effect-size-and-write-up"><i class="fa fa-check"></i><b>7.9</b> Multiple Regression effect size and write-up</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="data-vis.html"><a href="data-vis.html"><i class="fa fa-check"></i><b>8</b> Data Visualisation in R</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="data-vis.html"><a href="data-vis.html#how-to-read-this-chapter-5"><i class="fa fa-check"></i><b>8.1</b> How to read this chapter</a></li>
+<li class="chapter" data-level="8.2" data-path="data-vis.html"><a href="data-vis.html#activities-5"><i class="fa fa-check"></i><b>8.2</b> Activities</a></li>
+<li class="chapter" data-level="8.3" data-path="data-vis.html"><a href="data-vis.html#introduction-to-ggplot2"><i class="fa fa-check"></i><b>8.3</b> Introduction to <code>ggplot2</code></a></li>
+<li class="chapter" data-level="8.4" data-path="data-vis.html"><a href="data-vis.html#how-to-draw-a-plot-box-plot"><i class="fa fa-check"></i><b>8.4</b> How to Draw a Plot (Box Plot)</a>
+<ul>
+<li class="chapter" data-level="8.4.1" data-path="data-vis.html"><a href="data-vis.html#first-we-set-up-the-canvas"><i class="fa fa-check"></i><b>8.4.1</b> First we set up the Canvas</a></li>
+<li class="chapter" data-level="8.4.2" data-path="data-vis.html"><a href="data-vis.html#creating-our-box-plot"><i class="fa fa-check"></i><b>8.4.2</b> Creating our Box Plot</a></li>
+<li class="chapter" data-level="8.4.3" data-path="data-vis.html"><a href="data-vis.html#changing-the-name-of-our-x-axis-and-y-axis"><i class="fa fa-check"></i><b>8.4.3</b> Changing the Name of Our X-Axis and Y-Axis</a></li>
+<li class="chapter" data-level="8.4.4" data-path="data-vis.html"><a href="data-vis.html#changing-the-look-theme-of-our-canvas"><i class="fa fa-check"></i><b>8.4.4</b> Changing the Look (Theme) of Our Canvas</a></li>
+</ul></li>
+<li class="chapter" data-level="8.5" data-path="data-vis.html"><a href="data-vis.html#the-real-power-of-the-ggplot-package---customisation"><i class="fa fa-check"></i><b>8.5</b> The Real Power of the ggplot package - Customisation</a>
+<ul>
+<li class="chapter" data-level="8.5.1" data-path="data-vis.html"><a href="data-vis.html#mapping-aesthetic-properties-like-colour-and-fill-to-our-variables"><i class="fa fa-check"></i><b>8.5.1</b> Mapping Aesthetic Properties (like Colour and Fill) to Our Variables</a></li>
+<li class="chapter" data-level="8.5.2" data-path="data-vis.html"><a href="data-vis.html#changing-the-value-of-our-y-axis"><i class="fa fa-check"></i><b>8.5.2</b> Changing the Value of Our Y-Axis</a></li>
+<li class="chapter" data-level="8.5.3" data-path="data-vis.html"><a href="data-vis.html#plotting-our-data-points-in-the-graph"><i class="fa fa-check"></i><b>8.5.3</b> Plotting our Data Points in the Graph</a></li>
+<li class="chapter" data-level="8.5.4" data-path="data-vis.html"><a href="data-vis.html#adding-statistical-information-to-our-plot"><i class="fa fa-check"></i><b>8.5.4</b> Adding Statistical Information to Our Plot</a></li>
+<li class="chapter" data-level="8.5.5" data-path="data-vis.html"><a href="data-vis.html#adding-text-to-our-plot"><i class="fa fa-check"></i><b>8.5.5</b> Adding Text to Our Plot</a></li>
+<li class="chapter" data-level="8.5.6" data-path="data-vis.html"><a href="data-vis.html#exporting-our-plot"><i class="fa fa-check"></i><b>8.5.6</b> Exporting our Plot</a></li>
+</ul></li>
+<li class="chapter" data-level="8.6" data-path="data-vis.html"><a href="data-vis.html#drawing-a-scatter-plot"><i class="fa fa-check"></i><b>8.6</b> Drawing a Scatter Plot</a>
+<ul>
+<li class="chapter" data-level="8.6.1" data-path="data-vis.html"><a href="data-vis.html#context"><i class="fa fa-check"></i><b>8.6.1</b> Context</a></li>
+<li class="chapter" data-level="8.6.2" data-path="data-vis.html"><a href="data-vis.html#drawing-our-plot"><i class="fa fa-check"></i><b>8.6.2</b> Drawing our Plot</a></li>
+<li class="chapter" data-level="8.6.3" data-path="data-vis.html"><a href="data-vis.html#customising-our-scatterplot-based-on-gender"><i class="fa fa-check"></i><b>8.6.3</b> Customising our Scatterplot based on Gender</a></li>
+</ul></li>
+<li class="chapter" data-level="8.7" data-path="data-vis.html"><a href="data-vis.html#faceting"><i class="fa fa-check"></i><b>8.7</b> Faceting</a></li>
+<li class="chapter" data-level="8.8" data-path="data-vis.html"><a href="data-vis.html#combining-charts"><i class="fa fa-check"></i><b>8.8</b> Combining Charts</a></li>
+<li class="chapter" data-level="8.9" data-path="data-vis.html"><a href="data-vis.html#violin-charts"><i class="fa fa-check"></i><b>8.9</b> Violin Charts</a></li>
+<li class="chapter" data-level="8.10" data-path="data-vis.html"><a href="data-vis.html#bar-chart"><i class="fa fa-check"></i><b>8.10</b> Bar Chart</a></li>
+<li class="chapter" data-level="8.11" data-path="data-vis.html"><a href="data-vis.html#histograms"><i class="fa fa-check"></i><b>8.11</b> Histograms</a></li>
+<li class="chapter" data-level="8.12" data-path="data-vis.html"><a href="data-vis.html#line-chart"><i class="fa fa-check"></i><b>8.12</b> Line Chart</a></li>
+<li class="chapter" data-level="8.13" data-path="data-vis.html"><a href="data-vis.html#summary-4"><i class="fa fa-check"></i><b>8.13</b> Summary</a></li>
+<li class="chapter" data-level="8.14" data-path="data-vis.html"><a href="data-vis.html#geoms"><i class="fa fa-check"></i><b>8.14</b> Geoms</a></li>
+<li class="chapter" data-level="8.15" data-path="data-vis.html"><a href="data-vis.html#themes"><i class="fa fa-check"></i><b>8.15</b> Themes</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="datacleaning1.html"><a href="datacleaning1.html"><i class="fa fa-check"></i><b>9</b> <strong>Data Wrangling and Cleaning (Part I)</strong></a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="datacleaning1.html"><a href="datacleaning1.html#what-is-data-wrangling-and-cleaning"><i class="fa fa-check"></i><b>9.1</b> <strong>What is Data Wrangling and Cleaning?</strong></a>
+<ul>
+<li class="chapter" data-level="9.1.1" data-path="datacleaning1.html"><a href="datacleaning1.html#naming-conventions-in-this-book"><i class="fa fa-check"></i><b>9.1.1</b> <strong>Naming Conventions in this Book</strong></a></li>
+<li class="chapter" data-level="9.1.2" data-path="datacleaning1.html"><a href="datacleaning1.html#why-is-data-cleaning-important"><i class="fa fa-check"></i><b>9.1.2</b> <strong>Why is Data Cleaning Important?</strong></a></li>
+<li class="chapter" data-level="9.1.3" data-path="datacleaning1.html"><a href="datacleaning1.html#how-can-r-help-you-with-data-cleaning"><i class="fa fa-check"></i><b>9.1.3</b> <strong>How can R help you with Data Cleaning?</strong></a></li>
+<li class="chapter" data-level="9.1.4" data-path="datacleaning1.html"><a href="datacleaning1.html#tidyverse-and-base-r"><i class="fa fa-check"></i><b>9.1.4</b> Tidyverse (and Base R)</a></li>
+</ul></li>
+<li class="chapter" data-level="9.2" data-path="datacleaning1.html"><a href="datacleaning1.html#lets-get-set-up"><i class="fa fa-check"></i><b>9.2</b> Let’s Get Set Up</a>
+<ul>
+<li class="chapter" data-level="9.2.1" data-path="datacleaning1.html"><a href="datacleaning1.html#activity-1.1-set-up-your-wd"><i class="fa fa-check"></i><b>9.2.1</b> Activity 1.1: Set up your WD</a></li>
+<li class="chapter" data-level="9.2.2" data-path="datacleaning1.html"><a href="datacleaning1.html#activity-1.2-import-your-csv-files-and-r-script"><i class="fa fa-check"></i><b>9.2.2</b> Activity 1.2: Import your CSV files and R script</a></li>
+<li class="chapter" data-level="9.2.3" data-path="datacleaning1.html"><a href="datacleaning1.html#activity-1.3-install-and-load-the-tidyverse-package"><i class="fa fa-check"></i><b>9.2.3</b> Activity 1.3: Install and load the tidyverse package</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="datacleaning1.html"><a href="datacleaning1.html#cleaning-the-remote-associates-data-set."><i class="fa fa-check"></i><b>9.3</b> Cleaning the Remote Associates Data set.</a>
+<ul>
+<li class="chapter" data-level="9.3.1" data-path="datacleaning1.html"><a href="datacleaning1.html#context-and-viewing-it-in-rstudio"><i class="fa fa-check"></i><b>9.3.1</b> Context and Viewing it in RStudio</a></li>
+<li class="chapter" data-level="9.3.2" data-path="datacleaning1.html"><a href="datacleaning1.html#key-functions-that-will-help-you-clean-most-datasets"><i class="fa fa-check"></i><b>9.3.2</b> Key Functions That Will Help You Clean Most Datasets</a></li>
+</ul></li>
+<li class="chapter" data-level="9.4" data-path="datacleaning1.html"><a href="datacleaning1.html#selecting-columns-using-select"><i class="fa fa-check"></i><b>9.4</b> Selecting Columns using <code>Select()</code></a></li>
+<li class="chapter" data-level="9.5" data-path="datacleaning1.html"><a href="datacleaning1.html#renaming-columns-with-rename"><i class="fa fa-check"></i><b>9.5</b> Renaming Columns with <code>rename()</code></a></li>
+<li class="chapter" data-level="9.6" data-path="datacleaning1.html"><a href="datacleaning1.html#creating-new-columns-using-mutate"><i class="fa fa-check"></i><b>9.6</b> Creating New Columns using <code>mutate()</code></a>
+<ul>
+<li class="chapter" data-level="9.6.1" data-path="datacleaning1.html"><a href="datacleaning1.html#rewriting-existing-using-mutate"><i class="fa fa-check"></i><b>9.6.1</b> Rewriting Existing using <code>mutate()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="9.7" data-path="datacleaning1.html"><a href="datacleaning1.html#checking-in-on-our-data-set"><i class="fa fa-check"></i><b>9.7</b> Checking in on our data set</a></li>
+<li class="chapter" data-level="9.8" data-path="datacleaning1.html"><a href="datacleaning1.html#removing-duplicates-using-distinct"><i class="fa fa-check"></i><b>9.8</b> Removing Duplicates using <code>distinct()</code></a></li>
+<li class="chapter" data-level="9.9" data-path="datacleaning1.html"><a href="datacleaning1.html#removing-rows-using-filter"><i class="fa fa-check"></i><b>9.9</b> Removing Rows Using <code>filter()</code></a>
+<ul>
+<li class="chapter" data-level="9.9.1" data-path="datacleaning1.html"><a href="datacleaning1.html#removing-rows-using-multiple-conditions-with-filter"><i class="fa fa-check"></i><b>9.9.1</b> Removing Rows Using Multiple Conditions with <code>filter()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="9.10" data-path="datacleaning1.html"><a href="datacleaning1.html#identifying-the-factors-in-our-data-frame"><i class="fa fa-check"></i><b>9.10</b> Identifying the Factors in our Data Frame</a></li>
+<li class="chapter" data-level="9.11" data-path="datacleaning1.html"><a href="datacleaning1.html#chaining-it-all-together-with-the-pipe-operator"><i class="fa fa-check"></i><b>9.11</b> Chaining it All Together with the Pipe Operator</a>
+<ul>
+<li class="chapter" data-level="9.11.1" data-path="datacleaning1.html"><a href="datacleaning1.html#using-a-pipe-operator-on-the-remote-associations-data-frame"><i class="fa fa-check"></i><b>9.11.1</b> Using a Pipe Operator on the Remote Associations Data Frame</a></li>
+</ul></li>
+<li class="chapter" data-level="9.12" data-path="datacleaning1.html"><a href="datacleaning1.html#clean-activity"><i class="fa fa-check"></i><b>9.12</b> Activity: Clean the Flanker Dataset</a>
+<ul>
+<li class="chapter" data-level="9.12.1" data-path="datacleaning1.html"><a href="datacleaning1.html#cleaning-flanker-test-dataset"><i class="fa fa-check"></i><b>9.12.1</b> <strong>Cleaning Flanker Test Dataset</strong></a></li>
+<li class="chapter" data-level="9.12.2" data-path="datacleaning1.html"><a href="datacleaning1.html#load-the-tidyverse-package"><i class="fa fa-check"></i><b>9.12.2</b> <strong>Load the “Tidyverse” Package</strong></a></li>
+<li class="chapter" data-level="9.12.3" data-path="datacleaning1.html"><a href="datacleaning1.html#reset-your-environment"><i class="fa fa-check"></i><b>9.12.3</b> <strong>Reset Your Environment</strong></a></li>
+<li class="chapter" data-level="9.12.4" data-path="datacleaning1.html"><a href="datacleaning1.html#import-the-data"><i class="fa fa-check"></i><b>9.12.4</b> <strong>Import the Data</strong></a></li>
+<li class="chapter" data-level="9.12.5" data-path="datacleaning1.html"><a href="datacleaning1.html#cleaning-instructions"><i class="fa fa-check"></i><b>9.12.5</b> Cleaning Instructions</a></li>
+</ul></li>
+<li class="chapter" data-level="9.13" data-path="datacleaning1.html"><a href="datacleaning1.html#summary-5"><i class="fa fa-check"></i><b>9.13</b> Summary</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="datacleaning2.html"><a href="datacleaning2.html"><i class="fa fa-check"></i><b>10</b> Data Wrangling and Cleaning (Part II)</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="datacleaning2.html"><a href="datacleaning2.html#lets-get-set-up-1"><i class="fa fa-check"></i><b>10.1</b> Let’s Get Set Up</a>
+<ul>
+<li class="chapter" data-level="10.1.1" data-path="datacleaning2.html"><a href="datacleaning2.html#activity-1.1-set-up-your-wd-1"><i class="fa fa-check"></i><b>10.1.1</b> Activity 1.1: Set up your WD</a></li>
+<li class="chapter" data-level="10.1.2" data-path="datacleaning2.html"><a href="datacleaning2.html#activity-1.2-import-your-csv-files-and-r-script-1"><i class="fa fa-check"></i><b>10.1.2</b> Activity 1.2: Import your CSV files and R script</a></li>
+<li class="chapter" data-level="10.1.3" data-path="datacleaning2.html"><a href="datacleaning2.html#activity-1.3-load-the-tidyverse-package"><i class="fa fa-check"></i><b>10.1.3</b> Activity 1.3: Load the tidyverse package</a></li>
+</ul></li>
+<li class="chapter" data-level="10.2" data-path="datacleaning2.html"><a href="datacleaning2.html#dataformats"><i class="fa fa-check"></i><b>10.2</b> Data Formats (Long and Wide Data)</a>
+<ul>
+<li class="chapter" data-level="10.2.1" data-path="datacleaning2.html"><a href="datacleaning2.html#defining-long-and-wide-data"><i class="fa fa-check"></i><b>10.2.1</b> Defining Long and Wide Data</a></li>
+</ul></li>
+<li class="chapter" data-level="10.3" data-path="datacleaning2.html"><a href="datacleaning2.html#converting-the-format-of-our-data"><i class="fa fa-check"></i><b>10.3</b> Converting the Format of Our Data</a>
+<ul>
+<li class="chapter" data-level="10.3.1" data-path="datacleaning2.html"><a href="datacleaning2.html#pivoting-from-wide-to-long"><i class="fa fa-check"></i><b>10.3.1</b> Pivoting from Wide to Long</a></li>
+<li class="chapter" data-level="10.3.2" data-path="datacleaning2.html"><a href="datacleaning2.html#pivoting-our-remote-associations-data-frame"><i class="fa fa-check"></i><b>10.3.2</b> Pivoting our Remote Associations Data Frame</a></li>
+<li class="chapter" data-level="10.3.3" data-path="datacleaning2.html"><a href="datacleaning2.html#pivoting-from-long-to-wide"><i class="fa fa-check"></i><b>10.3.3</b> Pivoting from Long to Wide</a></li>
+</ul></li>
+<li class="chapter" data-level="10.4" data-path="datacleaning2.html"><a href="datacleaning2.html#handling-missing-values"><i class="fa fa-check"></i><b>10.4</b> Handling Missing Values</a>
+<ul>
+<li class="chapter" data-level="10.4.1" data-path="datacleaning2.html"><a href="datacleaning2.html#introduction-to-missing-values"><i class="fa fa-check"></i><b>10.4.1</b> <strong>Introduction to Missing Values</strong></a></li>
+<li class="chapter" data-level="10.4.2" data-path="datacleaning2.html"><a href="datacleaning2.html#identifying-missing-values"><i class="fa fa-check"></i><b>10.4.2</b> <strong>Identifying Missing Values</strong></a></li>
+<li class="chapter" data-level="10.4.3" data-path="datacleaning2.html"><a href="datacleaning2.html#removing-missing-values"><i class="fa fa-check"></i><b>10.4.3</b> Removing Missing Values</a></li>
+</ul></li>
+<li class="chapter" data-level="10.5" data-path="datacleaning2.html"><a href="datacleaning2.html#merging-data-i.e.-joining-different-datasets-together"><i class="fa fa-check"></i><b>10.5</b> Merging Data (i.e., Joining Different Datasets Together)</a>
+<ul>
+<li class="chapter" data-level="10.5.1" data-path="datacleaning2.html"><a href="datacleaning2.html#introduction-to-merging-data"><i class="fa fa-check"></i><b>10.5.1</b> Introduction to Merging Data</a></li>
+<li class="chapter" data-level="10.5.2" data-path="datacleaning2.html"><a href="datacleaning2.html#inner_join"><i class="fa fa-check"></i><b>10.5.2</b> Inner_Join</a></li>
+<li class="chapter" data-level="10.5.3" data-path="datacleaning2.html"><a href="datacleaning2.html#left_join"><i class="fa fa-check"></i><b>10.5.3</b> Left_join</a></li>
+<li class="chapter" data-level="10.5.4" data-path="datacleaning2.html"><a href="datacleaning2.html#right_join"><i class="fa fa-check"></i><b>10.5.4</b> Right_Join</a></li>
+<li class="chapter" data-level="10.5.5" data-path="datacleaning2.html"><a href="datacleaning2.html#outer-join"><i class="fa fa-check"></i><b>10.5.5</b> Outer Join</a></li>
+<li class="chapter" data-level="10.5.6" data-path="datacleaning2.html"><a href="datacleaning2.html#summary-7"><i class="fa fa-check"></i><b>10.5.6</b> Summary</a></li>
+</ul></li>
+<li class="chapter" data-level="10.6" data-path="datacleaning2.html"><a href="datacleaning2.html#data-wrangling-example-demographic-and-flanker-task"><i class="fa fa-check"></i><b>10.6</b> Data Wrangling Example (Demographic and Flanker Task)</a>
+<ul>
+<li class="chapter" data-level="10.6.1" data-path="datacleaning2.html"><a href="datacleaning2.html#part-i-cleaning-the-df_background-file"><i class="fa fa-check"></i><b>10.6.1</b> Part I: Cleaning the <code>df_background</code> file</a></li>
+<li class="chapter" data-level="10.6.2" data-path="datacleaning2.html"><a href="datacleaning2.html#cleaning-our-flanker-tasks"><i class="fa fa-check"></i><b>10.6.2</b> Cleaning our Flanker Tasks</a></li>
+<li class="chapter" data-level="10.6.3" data-path="datacleaning2.html"><a href="datacleaning2.html#merging-the-data-frames"><i class="fa fa-check"></i><b>10.6.3</b> Merging the Data Frames</a></li>
+</ul></li>
+<li class="chapter" data-level="10.7" data-path="datacleaning2.html"><a href="datacleaning2.html#summary-8"><i class="fa fa-check"></i><b>10.7</b> Summary</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="appendix---understanding-boolean-operators-in-the-context-of-filter.html"><a href="appendix---understanding-boolean-operators-in-the-context-of-filter.html"><i class="fa fa-check"></i><b>11</b> Appendix - Understanding Boolean Operators in the Context of <code>filter()</code></a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="appendix---understanding-boolean-operators-in-the-context-of-filter.html"><a href="appendix---understanding-boolean-operators-in-the-context-of-filter.html#how-boolean-operators-work"><i class="fa fa-check"></i><b>11.1</b> How Boolean Operators Work:</a>
+<ul>
+<li class="chapter" data-level="11.1.1" data-path="appendix---understanding-boolean-operators-in-the-context-of-filter.html"><a href="appendix---understanding-boolean-operators-in-the-context-of-filter.html#understanding-rs-evaluation-process"><i class="fa fa-check"></i><b>11.1.1</b> Understanding R’s Evaluation Process:</a></li>
+</ul></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Introduction to R for Advanced Research Methods (PS6183)</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="rstudio" class="section level1 hasAnchor" number="2">
+<h1><span class="header-section-number">2</span> <strong>Getting Started with R and RStudio</strong><a href="rstudio.html#rstudio" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>This session introduces the programming language R and the RStudio application. Today, we will download both R and RStudio, set up our RStudio environment, and write and run our first piece of R Code. This will set us up for the rest of the course.</p>
+<div id="what-is-r" class="section level2 hasAnchor" number="2.1">
+<h2><span class="header-section-number">2.1</span> What is R?<a href="rstudio.html#what-is-r" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>R is a statistical programming language that enables us to directly communicate with our computers and ask it perform tasks. Typically we rely on button-click applications (e.g. SPSS, Excel, Word) to communicate with our computers on our behalf. These applications translate our button-click commands into a language that our computer can understand. Our computer then carries out those commands, returns the results to the application, which then translates those results back to us.</p>
+<p>Applications like SPSS are convenient. They typically have a user-friendly interface that makes it easy to communicate with our computer. Consequently, this means one can become highly competent in a short amount of time with such applications.</p>
+<p>However, these applications also limit what we can do. For example, base SPSS is functional when it comes to creating data visualisations, but it is difficult to make major changes to your graph (e.g., making it interactive). If we want to create such visualisations, we need to use an external application. Similarly, financial costs can limit our ability to use such apps, as proprietary software like SPSS is not cheap (<a href="https://www.ibm.com/products/spss-statistics/pricing">it can cost between $3830 - 25200 for a single licence depending on the version</a>)!</p>
+<p>In contrast, R is a free, open-source statistical programming language that enables us to conduct comprehensive statistical analysis and create highly elegant visualisations. By learning R, we can cut out the middleman.</p>
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-1"></span>
+<img src="img/01-bbc.png" alt="BBC graphs created in R."  />
+<p class="caption">
+Figure 2.1: BBC graphs created in R.
+</p>
+</div>
+<p>But why R and not a different programming language? R was developed by statisticians for the purpose of conducting statistical analysis. In contrast, other popular programming languages (Python, JavaScript, C) were designed for different purposes. Consequently, R contains an extensive vocabulary that enables us to carry out sophisticated and precise analyses. I [Ryan] have both used R and Python (which is often used in Data Science) to conduct statistical analyses, and I have found it significantly easier to run a wide range of statistical tests in R compared to Python.Similarly, there is substantial online support for using R to conduct statistical analyses. This explains why R is typically used among statisticians, social scientists, data miners, and bioinformaticians. For these reasons, we will be using R in this course <a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a>.</p>
+</div>
+<div id="create-a-posit-cloud-account." class="section level2 hasAnchor" number="2.2">
+<h2><span class="header-section-number">2.2</span> Create a Posit Cloud Account.<a href="rstudio.html#create-a-posit-cloud-account." class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>In the next section, you’ll learn how to download R and RStudio onto your laptop. But before we do that, I want you to set up a free account on Posit Cloud (formerly known as RStudio Cloud). Posit Cloud enables you to run R and RStudio online for free, without installing anything.</p>
+<p><strong><em>If you are using the desktops in the lab,</em></strong> then please only use Posit Cloud in all of our R and RStudio classes. It is much easier to run R and RStudio on Posit Cloud than on the absolute tragic disaster on the limited Windows operating system on the Desktops in the class. Please, please, please do not use the RStudio version on the desktop computers in the lab, or else your R life will be frustrating and painful.</p>
+<p><strong><em>If you are using your own laptop,</em></strong> then use Posit Cloud as a backup option in case any technical issues pop up. During class, we might not be able to solve those issues quickly and efficiently (in a large classroom, one must always account for Murphy’s Law). Rather than being hamstrung by technical difficulties, you can sign into Posit Cloud and keep following along with the session.</p>
+<p>You might be wondering, why not just use Posit Cloud? The reason is that there are some restrictions to the free version of Posit Cloud, namely that you can only use 25 hours per month and are limited in the amount of data you can use during that time. It’s highly unlikely that we will hit those restrictions in the next 10 weeks, but if you primarily use your laptop and Posit Cloud secondarily, then we do not have to worry about that.</p>
+<p>For those of you on the desktop computers, if you do hit the max limit, then get in touch with Ryan (email: ryan.donovan@universityofgalway.ie). The simplest solution is just to create a second Posit Cloud account.</p>
+<div id="instructions-for-creating-a-posit-cloud-account" class="section level3 hasAnchor" number="2.2.1">
+<h3><span class="header-section-number">2.2.1</span> Instructions for Creating a Posit Cloud Account<a href="rstudio.html#instructions-for-creating-a-posit-cloud-account" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>To create a Posit Cloud account, see the following instructions:</p>
+<ol style="list-style-type: decimal">
+<li><p><a href="https://login.posit.cloud/register?redirect=%2Foauth%2Fauthorize%3Fredirect_uri%3Dhttps%253A%252F%252Fposit.cloud%252Flogin%26client_id%3Dposit-cloud%26response_type%3Dcode%26show_auth%3D0">Go to their sign up page website</a> and enter your details to create an account or Sign up with Google.</p>
+<p><img src="img/01-posit-sign-up.png" /><!-- --></p></li>
+<li><p>Once you have created an account and are in Posit Cloud, click “New Project” From the drop-down menu click “New RStudio Project”. This should take a few seconds to set up (or “deploy”)</p></li>
+</ol>
+<p><img src="img/01-posit-newproject.png" /><!-- --></p>
+<ol start="3" style="list-style-type: decimal">
+<li>Once it is deployed, name your project at the top as <strong><em>rintro</em></strong></li>
+</ol>
+<p><img src="img/01-posit-rintro.png" /><!-- --></p>
+<p>Don’t worry about what anything on the screen means for now. We’ll come back to that in the section <strong>Creating an R Project (2.5).</strong></p>
+</div>
+</div>
+<div id="downloading-r-on-to-your-computer-personal-laptop-or-desktops-only" class="section level2 hasAnchor" number="2.3">
+<h2><span class="header-section-number">2.3</span> Downloading R on to your Computer (personal laptop or desktops only)<a href="rstudio.html#downloading-r-on-to-your-computer-personal-laptop-or-desktops-only" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>If you are using your own personal laptop or desktop (if at home), then please follow the following instructions to download R on either Windows or Mac.</p>
+<p><strong><em>If you are using the Desktops in the lab, do not follow these instructions, as we will be using Posit Cloud</em></strong></p>
+<div id="installing-r-windows" class="section level3 hasAnchor" number="2.3.1">
+<h3><span class="header-section-number">2.3.1</span> Installing R (Windows)<a href="rstudio.html#installing-r-windows" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ol style="list-style-type: decimal">
+<li>Go to the website: <a href="https://cran.r-project.org/" class="uri">https://cran.r-project.org/</a></li>
+<li>Under the heading <em>Download and Install R,</em> click <em>Download R for Windows</em></li>
+</ol>
+<p><img src="img/01-cran.png" /><!-- --></p>
+<ol start="3" style="list-style-type: decimal">
+<li><p>Click the hyperlink <strong><em>base</em></strong> or <strong><em>install R for the first Time</em></strong></p></li>
+<li><p>Click Download R-4.5.2 for Windows (If when you access this page, the number is different, don’t worry. R is continuously updating, so download whatever version is in the equivalent place). Let the file download.</p></li>
+</ol>
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-6"></span>
+<img src="img/01-base.png" alt="The R programming language is occasionally updated, so the specific version of R that you see might be different than mine. But that's okay!"  />
+<p class="caption">
+Figure 2.2: The R programming language is occasionally updated, so the specific version of R that you see might be different than mine. But that’s okay!
+</p>
+</div>
+<ol start="5" style="list-style-type: decimal">
+<li>Once the file has downloaded, open it and click “Yes” if you are asked to allow this app to make changes to your device. Select English as your setup language. The file name should be something like “R-4.5.2.-win” (numbers will differ depending on the version downloaded).</li>
+<li>Agree to the terms and conditions and select a place to install R. The default option is fine.</li>
+</ol>
+</div>
+<div id="installing-r-mac" class="section level3 hasAnchor" number="2.3.2">
+<h3><span class="header-section-number">2.3.2</span> Installing R (Mac)<a href="rstudio.html#installing-r-mac" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The instructions are largely the same for Mac.</p>
+<ul>
+<li><p>Go to the website: <a href="https://cran.r-project.org/" class="uri">https://cran.r-project.org/</a></p></li>
+<li><p>Click Download R for (Mac) OS X.</p></li>
+</ul>
+<p><img src="img/01-rstudiodownload-mac.png" /><!-- --></p>
+<ul>
+<li>Check the <strong>Latest release</strong> section for the appropriate version and follow the directions for download. You will notice there will be two download links, one if your Mac has an Intel Processor or Apple Silicon. If you are unsure which processor your Mac has, see the following webpage for help: <a href="https://help.arcstudiopro.com/all-how-tos/how-do-i-know-if-my-mac-has-intel-processor-or-apple-m1" class="uri">https://help.arcstudiopro.com/all-how-tos/how-do-i-know-if-my-mac-has-intel-processor-or-apple-m1</a>.</li>
+</ul>
+<p><img src="img/01-rversion-mac.png" /><!-- --></p>
+<ul>
+<li>Once the file download is complete, click to open the installer. Click <strong>Continue</strong> and proceed through the installer. I recommend going with all default options.</li>
+</ul>
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-9"></span>
+<img src="img/01-mac_installer.png" alt="Depending on your version of Mac OS, this might look slightly different. But you should still be able to install it."  />
+<p class="caption">
+Figure 2.3: Depending on your version of Mac OS, this might look slightly different. But you should still be able to install it.
+</p>
+</div>
+<ul>
+<li>Once the R installer has finished, click <strong>Close.</strong></li>
+</ul>
+<p><img src="img/01-install_finish_mac.png" /><!-- --></p>
+</div>
+</div>
+<div id="install-and-open-rstudio" class="section level2 hasAnchor" number="2.4">
+<h2><span class="header-section-number">2.4</span> Install and Open RStudio<a href="rstudio.html#install-and-open-rstudio" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Once R is installed, we will install RStudio. <strong><em>Again, if you are using the desktops in the lab, you do not need to install RStudio—just make sure you have followed the Posit Cloud instructions.</em></strong></p>
+<p>RStudio is a user-friendly front-end program for R, enhancing your R coding experience without sacrificing any capabilities. RStudio allows us to write and save R code, create plots, manage files, and perform other useful tasks. Think of RStudio as similar to Microsoft Word compared to a basic text editor; while you can write a paper in a text editor, it’s much quicker and more efficient in Word.</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>NB:</strong> Make sure that R is installed <strong><em>before</em></strong> trying to install RStudio.</p></li>
+<li><p>Go to the RStudio website: <a href="https://posit.co/download/rstudio-desktop/." class="uri">https://posit.co/download/rstudio-desktop/.</a></p></li>
+<li><p>The website should automatically detect your operating system. Click the <strong><em>Download RStudio Desktop</em></strong> button.</p></li>
+</ol>
+<p><img src="img/01-rstudiodownload.png" /><!-- --></p>
+<p>Once the file is downloaded, open it and allow it to make changes to your device. Follow the instructions to install the program. I recommend using all the default options during installation.</p>
+<p>After downloading both R and RStudio, open RStudio on your computer. You do not have to open R separately, as RStudio will work with R if everything is set up correctly.</p>
+</div>
+<div id="creating-an-r-project" class="section level2 hasAnchor" number="2.5">
+<h2><span class="header-section-number">2.5</span> Creating an R Project<a href="rstudio.html#creating-an-r-project" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>***Note: If you are using PositCloud instructions from 2.2.1, you have already created a project on PositCloud. Only follow this section if you are using your own computer or laptop.</p>
+<p>Our first step in RStudio is to create an <em>R Project</em>. R Projects are environments that group together input files (e.g., data sets), analyses on those files (e.g., code), and any outputs (e.g., results or plots). Creating an R Project will set up a new directory (folder) on your computer. Whenever you open that project, you are telling R to work within that specific directory (in this context, “directory” is just a fancy word for a folder).</p>
+<p><strong><em>Activity - Create an R Project (Personal Computer or Laptop)</em></strong></p>
+<p>Let’s create an R Project that we will use during these sessions</p>
+<ol style="list-style-type: decimal">
+<li><p>Click “File” in the top left-hand corner of RStudio → then click “New Project.”</p></li>
+<li><p>The “New Project Wizard” screen will pop up. Click “New Directory” → “New Project.”</p></li>
+<li><p>In the “Create New Project” screen, there are four options we are going to change:</p></li>
+</ol>
+<p><strong>Option 1</strong>: The “Directory name” options sets the name of the project and associated folder.</p>
+<ul>
+<li><p>I <strong><em>recommend</em></strong> that you set the same directory name as me - <strong><em>rintro</em></strong></p></li>
+<li><p>You can actually set this directory name to whatever you want, I cannot stop you. <strong><em>Just don’t set it to “R”,</em></strong> as this can create problems down the line.</p></li>
+</ul>
+<p><strong>Option 2</strong>: The “Create project as sub-directory of” option selects a place to store this project on your computer.</p>
+<ul>
+<li><p>You can save it anywhere you like (e.g., your Desktop). Just ensure it’s in a place you can easily find and where it won’t be moved later.</p></li>
+<li><p>My recommendation is to create a folder called “PS6183” on your desktop and save your project inside this folder.</p></li>
+<li><p>Regardless of where you save your project, make a note of the location on your computer and keep it handy (e.g., in a text file).</p></li>
+</ul>
+<p><strong>Option 3</strong>: The “Use renv with this project” option enables you to create a virtual environment for this project that will be separate to other R projects. Don’t worry for now about what that means, it will be explained later on.</p>
+<ul>
+<li>Tick this option.</li>
+</ul>
+<p><strong>Option 4:</strong> The “Open in new session” just opens a new window on RStudio for this project.</p>
+<ul>
+<li>Tick this option.</li>
+</ul>
+<p><strong>Note on Github Repository</strong>: This will probably not appear on your RStudio project, but that’s okay, you don’t need it for this course.</p>
+<p>You can see my example below. Once you’re happy with your input for each option, click “Create Project” This will open up the project <strong><em>rintro</em></strong>.</p>
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-12"></span>
+<img src="img/01-newproject-ma.png" alt="New Project Set Up"  />
+<p class="caption">
+Figure 2.4: New Project Set Up
+</p>
+</div>
+</div>
+<div id="navigating-rstudio" class="section level2 hasAnchor" number="2.6">
+<h2><span class="header-section-number">2.6</span> Navigating RStudio<a href="rstudio.html#navigating-rstudio" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>When you first open RStudio, you will see three panes or “windows” in RStudio: <strong>Console</strong> (left), <strong>Environment</strong> (top right), and <strong>Files</strong> (bottom right) - more on what each of these panes are for in a second.</p>
+<p><img src="img/rstudio_first.png" /><!-- --></p>
+<p>In our new project, <strong><em>rintro</em></strong>, we are going to open the “Source” pane (again, more on this in a moment), which we will often use for writing code and viewing datasets.</p>
+<div id="opening-the-source-pane" class="section level3 hasAnchor" number="2.6.1">
+<h3><span class="header-section-number">2.6.1</span> Opening the Source Pane<a href="rstudio.html#opening-the-source-pane" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>There are a variety of ways to open the Source pane:</p>
+<ul>
+<li><strong>Button approach</strong>: Click the “File” tab in the top-left corner → Click “New File” → Select “R Script.”</li>
+</ul>
+<p><img src="img/rstudio_create_file.png" /><!-- --></p>
+<ul>
+<li><p><strong>Button Shortcut</strong>: Directly underneath the <em>File</em> tab, there is an icon of a white sheet with a green addition symbol. You can click that too.</p></li>
+<li><p><strong>Keyboard Shortcut:</strong> Press “Ctrl” + “Shift” + “N” on Windows, or “Cmd” + “Shift” + “N” on Mac.</p></li>
+</ul>
+<p>Now you should see your four panes: <strong>Source</strong>, <strong>Console</strong>, <strong>Environment</strong>, and <strong>Files</strong>.</p>
+<p><img src="img/01-four-panes.png" /><!-- --></p>
+<div id="the-rstudio-workspace" class="section level4 hasAnchor" number="2.6.1.1">
+<h4><span class="header-section-number">2.6.1.1</span> The RStudio Workspace<a href="rstudio.html#the-rstudio-workspace" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Let’s briefly describe the purpose of each pane:</p>
+<ul>
+<li><p><strong>Source Pane</strong>: Where you write R scripts. R scripts enable you to write, save, and run R code in a structured format. For instance, you might have an R script titled “Descriptive,” containing code for computing descriptive statistics on your dataset. Similarly, you might have another R script titled “Regression” for performing regression analyses.</p></li>
+<li><p><strong>Console Pane</strong>: Where you can write R code or enter commands into R. The console also displays various outputs from your R scripts. For example, if you create a script for running a t-test, the results will appear here. Any error or warning messages related to your code will also be highlighted in the console. In short, this is where R actually runs your code.</p></li>
+<li><p><strong>Environment Pane</strong>: The “Environment” tab Displays information about the datasets and variables imported or created in R within a specific project. The “History” tab shows a history of R code executed during the project. This pane is helpful for reviewing your work or returning to a project after some time.</p></li>
+<li><p><strong>Files Pane</strong>: Includes project files (Files tab), outputs of plots you create (Plots tab), a list of downloaded packages (Packages tab), and help documentation about R functions (Help tab).</p></li>
+</ul>
+<p>We use all four panes during these classes.</p>
+</div>
+</div>
+<div id="checking-our-working-directory" class="section level3 hasAnchor" number="2.6.2">
+<h3><span class="header-section-number">2.6.2</span> Checking our Working Directory<a href="rstudio.html#checking-our-working-directory" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Every time you open a project or file in RStudio, it’s good practice to check the working directory. The working directory is the location in your computer where R is currently operating. Ideally, you want the working directory to match the same location in your computer as your R project. This ensures that any files from your R project are easily imported into R and than any files exported from R (e.g. results, figures, tables) will be saved to the R project folder, making it easier to find them. Checking the working directory can help prevent many common R problems.</p>
+<p>To check the working directory, type the following into the console pane:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="rstudio.html#cb1-1" tabindex="-1"></a><span class="fu">getwd</span>()</span></code></pre></div>
+<pre><code>## [1] &quot;C:/Users/0131045s/Desktop/Legacy/Programming/R/Workshops/rintro&quot;</code></pre>
+<p>This will display the current working directory (i.e. location) where R is operating. Your working directory will likely differ from mine, which is normal. Just confirm that it matches the location you specified when creating your project (<strong>Option 2</strong>).</p>
+</div>
+<div id="set_wd" class="section level3 hasAnchor" number="2.6.3">
+<h3><span class="header-section-number">2.6.3</span> Setting up a new Working Directory<a href="rstudio.html#set_wd" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>In our R Project, we are going to create a folder for Week 1 of the workshop. Anything we create in R will then be saved into this folder.</p>
+<ul>
+<li>Click “Session” in the RStudio toolbar → Select “Set Working Directory” → Click “Choose Directory.”</li>
+</ul>
+<p><img src="img/01-wd.png" /><!-- --></p>
+<ul>
+<li>By default, this should be in your R Project (e.g., <strong><em>rintro</em></strong>).</li>
+</ul>
+<!-- -->
+<ul>
+<li><p>Within this R Project, create a new folder and call it “week1.”</p></li>
+<li><p>Click “week1” and then click “Open.”</p></li>
+</ul>
+<p><img src="img/01-new_wd.png" /><!-- --></p>
+<p>You should see something like the following in your console.</p>
+<pre><code>&gt; setwd(&quot;C:/Users/0131045s/Desktop/Programming/R/Workshops/rintro/week1&quot;)</code></pre>
+<p>Again my working directory won’t match yours, but as long as it is pointing to the “week1” folder inside the “rintro” folder, then you are all set. If that does not work, then try resetting your working directory following the same steps: Click “Session” in the RStudio toolbar → Select “Set Working Directory” → Click “Choose Directory.”</p>
+</div>
+<div id="changing-some-default-settings" class="section level3 hasAnchor" number="2.6.4">
+<h3><span class="header-section-number">2.6.4</span> Changing some default settings<a href="rstudio.html#changing-some-default-settings" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Like most applications, RStudio comes with default settings, some of which can be annoying if you use R frequently. One such setting restores your data and commands from your last session when you reopen RStudio. While this sounds helpful, it can cause issues if you’re working on multiple projects or sharing code with others. Let’s change this setting:</p>
+<ol style="list-style-type: decimal">
+<li><p>In the toolbar at the top of RStudio, click <strong>Tools</strong> → <strong>Global Options</strong>.</p></li>
+<li><p>Under the <strong>General</strong> tab, look for the “Save workspace to .RData on exit” option. Change it to “Never.” Untick the box as well.</p></li>
+</ol>
+<p><img src="img/01-workspace-setting.PNG" /><!-- --></p>
+</div>
+</div>
+<div id="writing-our-first-r-code" class="section level2 hasAnchor" number="2.7">
+<h2><span class="header-section-number">2.7</span> Writing our first R Code<a href="rstudio.html#writing-our-first-r-code" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Okay we have R and RStudio/Posit Cloud all set up. Now let’s write our first line of R code in the console. The R console uses the prompt symbol <code>&gt;</code> to indicate that it is ready for a new line of code.</p>
+<p>Type in each of the following instructions (after the <code>&gt;</code> prompt) and press Enter. Feel free to modify the second line of code to include your own name:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="rstudio.html#cb4-1" tabindex="-1"></a><span class="fu">print</span>(<span class="st">&quot;Hello World&quot;</span>)</span></code></pre></div>
+<pre><code>## [1] &quot;Hello World&quot;</code></pre>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="rstudio.html#cb6-1" tabindex="-1"></a><span class="fu">print</span>(<span class="st">&quot;My name is Ryan and I am learning to code in R&quot;</span>)</span></code></pre></div>
+<pre><code>## [1] &quot;My name is Ryan and I am learning to code in R&quot;</code></pre>
+<p>Congratulations, you’ve written your first piece of code!</p>
+<p>Let’s describe what is going on here. We used a function called <code>print()</code> to print the words “Hello World” and “My name is Ryan, and I am learning to code in R” in the console. Functions are equivalent to verbs in the English language—they describe actions. Here, R identifies the <code>print()</code> function, looks inside the parentheses to see what we want to print, and then displays the specified text.</p>
+<p>Functions are a core programming concept, and there is a lot more involved in functions than I have described so far. We will use functions repeatedly in this course, so they are important, and we will explore functions in significantly more depth. But for now, functions are verbs that tell our computer what actions to perform.</p>
+</div>
+<div id="console-vs-source-script" class="section level2 hasAnchor" number="2.8">
+<h2><span class="header-section-number">2.8</span> Console vs Source Script<a href="rstudio.html#console-vs-source-script" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>You might have noticed that I asked you to write code in the console rather than the source pane. Let’s discuss the differences:</p>
+<ul>
+<li><p><strong>Console</strong>: Writing code in the console is similar to having a live chat with R. You type commands, and R executes them immediately. The console is great for experimentation and quick feedback but not ideal for saving or organising your work.</p></li>
+<li><p><strong>Source Script</strong>: Writing code in scripts is similar to writing down what you are going to say before you call someone. Scripts allow you to keep a record of your work, organise it into sections and a coherent structure, and rerun it later. Think of the source pane as a document for your final code.</p></li>
+</ul>
+<p>From now on, we’ll write most of our code in R scripts. If I want you to use the console, I’ll let you know. But the default is to write code in scripts. Let’s do that now.</p>
+</div>
+<div id="firstpieceofcode" class="section level2 hasAnchor" number="2.9">
+<h2><span class="header-section-number">2.9</span> Let’s write some statistical code<a href="rstudio.html#firstpieceofcode" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Let’s write some code that will.</p>
+<ul>
+<li><p>Import a dataset</p></li>
+<li><p>Calculate descriptive statistics</p></li>
+<li><p>Generate a graph</p></li>
+<li><p>Save the results</p></li>
+</ul>
+<p>Don’t worry if you don’t understand all the code provided below. Just follow along and type it yourself into the R script we opened earlier. If it’s not open, click “File” → “New File” → “R Script.” Save the script as <strong>“01-sleep-descriptives.”</strong></p>
+<p>When you download R, it comes with several built-in functions (e.g., <code>print()</code>) and datasets. One of these datasets is called <strong><code>sleep</code></strong>, which we’ll use here. To learn more about the <strong><code>sleep</code></strong> dataset, type <strong><code>?sleep</code></strong> into the console. You’ll find more information in the “Help” tab in the Files pane.</p>
+<p>First, let’s take a look at the <strong><code>sleep</code></strong> dataset by writing the following code in your R script. To run scripts in R, highlight the code and click the “Run” button (with the green arrow) in the top right corner of the script pane.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="rstudio.html#cb8-1" tabindex="-1"></a><span class="fu">print</span>(sleep) </span></code></pre></div>
+<pre><code>##    extra group ID
+## 1    0.7     1  1
+## 2   -1.6     1  2
+## 3   -0.2     1  3
+## 4   -1.2     1  4
+## 5   -0.1     1  5
+## 6    3.4     1  6
+## 7    3.7     1  7
+## 8    0.8     1  8
+## 9    0.0     1  9
+## 10   2.0     1 10
+## 11   1.9     2  1
+## 12   0.8     2  2
+## 13   1.1     2  3
+## 14   0.1     2  4
+## 15  -0.1     2  5
+## 16   4.4     2  6
+## 17   5.5     2  7
+## 18   1.6     2  8
+## 19   4.6     2  9
+## 20   3.4     2 10</code></pre>
+<p>The <strong><code>print()</code></strong> function displays the <strong><code>sleep</code></strong> dataset in the console. There are other functions to explore datasets, such as <strong><code>head()</code></strong>, <strong><code>tail()</code></strong>, <strong><code>View()</code></strong>, and <strong><code>str()</code></strong>. Try these functions with the <strong><code>sleep</code></strong> dataset by typing them into the console to see their outputs.</p>
+<p>From <strong><code>print(sleep)</code></strong>, we can see there are 20 observations (rows) with three variables (columns):</p>
+<ul>
+<li><p><strong>extra</strong>: The extra hours of sleep participants had</p></li>
+<li><p><strong>group</strong>: The treatment group they were assigned to</p></li>
+<li><p><strong>ID</strong>: Their participant ID</p></li>
+</ul>
+<div id="calculating-descriptive-statistics" class="section level3 hasAnchor" number="2.9.1">
+<h3><span class="header-section-number">2.9.1</span> Calculating Descriptive Statistics<a href="rstudio.html#calculating-descriptive-statistics" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Let’s calculate some descriptive statistics using the <strong><code>summary()</code></strong> function. This function takes an object (e.g., a dataset) and summarizes its data. Write the following code in your script and press “Run”:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="rstudio.html#cb10-1" tabindex="-1"></a><span class="fu">summary</span>(sleep) </span></code></pre></div>
+<pre><code>##      extra        group        ID   
+##  Min.   :-1.600   1:10   1      :2  
+##  1st Qu.:-0.025   2:10   2      :2  
+##  Median : 0.950          3      :2  
+##  Mean   : 1.540          4      :2  
+##  3rd Qu.: 3.400          5      :2  
+##  Max.   : 5.500          6      :2  
+##                          (Other):8</code></pre>
+<p>The <strong><code>summary()</code></strong> function provides descriptive statistics for each variable. For instance, it shows the mean change in hours of sleep (+1.5) and that there were 10 participants in each group.</p>
+<p>However, this isn’t quite what we need. For instance, we don’t need descriptives for participant ID, and we want the mean scores split by treatment group. To get this, we can use the <strong><code>aggregate()</code></strong> function, which splits data into subsets and computes summary statistics for each subset. Add this to your script and run it:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="rstudio.html#cb12-1" tabindex="-1"></a><span class="fu">aggregate</span>(<span class="at">data =</span> sleep, extra <span class="sc">~</span> group, <span class="at">FUN =</span> mean)</span>
+<span id="cb12-2"><a href="rstudio.html#cb12-2" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="rstudio.html#cb12-3" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="rstudio.html#cb12-4" tabindex="-1"></a><span class="co">#Here is what the code means</span></span>
+<span id="cb12-5"><a href="rstudio.html#cb12-5" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="rstudio.html#cb12-6" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="rstudio.html#cb12-7" tabindex="-1"></a><span class="co"># code: data = sleep -&gt; Go to the sleep data set</span></span>
+<span id="cb12-8"><a href="rstudio.html#cb12-8" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="rstudio.html#cb12-9" tabindex="-1"></a><span class="co"># code: extra ~ group -&gt;  Take the variable &quot;extra&quot; and split it into subsets based on the variable &quot;group&quot;</span></span>
+<span id="cb12-10"><a href="rstudio.html#cb12-10" tabindex="-1"></a></span>
+<span id="cb12-11"><a href="rstudio.html#cb12-11" tabindex="-1"></a><span class="co"># code: FUN = mean -&gt; Apply the mean() function (FUN) on each subset, i.e. calculate the mean per each subset </span></span></code></pre></div>
+<pre><code>##   group extra
+## 1     1  0.75
+## 2     2  2.33</code></pre>
+<p>Running this code shows the mean extra sleep for each treatment group. Participants in <strong>group 2</strong> slept an extra 2.33 hours on average, while participants in <strong>group 1</strong> slept only 0.75 hours more. It seems treatment 2 is more effective.</p>
+</div>
+<div id="creating-a-visualisation" class="section level3 hasAnchor" number="2.9.2">
+<h3><span class="header-section-number">2.9.2</span> Creating a Visualisation<a href="rstudio.html#creating-a-visualisation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>It’s always a good step to create visualisations with your data to get a better picture of what is going on. Let’s visualise our data with the <code>plot()</code> function.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="rstudio.html#cb14-1" tabindex="-1"></a><span class="fu">plot</span>(sleep<span class="sc">$</span>group, sleep<span class="sc">$</span>extra)</span></code></pre></div>
+<p><img src="rintro_demo_files/figure-html/unnamed-chunk-24-1.png" width="672" /></p>
+<p>The <strong><code>plot()</code></strong> function automatically determines the most appropriate plot—in this case, a boxplot. While this plot is functional, we can make it more informative by adding a title and labels for the axes:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="rstudio.html#cb15-1" tabindex="-1"></a><span class="co">#xlab = creates a label for the x-axis  </span></span>
+<span id="cb15-2"><a href="rstudio.html#cb15-2" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="rstudio.html#cb15-3" tabindex="-1"></a><span class="co">#ylab = creates a title for the y-axis  </span></span>
+<span id="cb15-4"><a href="rstudio.html#cb15-4" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="rstudio.html#cb15-5" tabindex="-1"></a><span class="co">#main = creates a title for the plot  </span></span>
+<span id="cb15-6"><a href="rstudio.html#cb15-6" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="rstudio.html#cb15-7" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="rstudio.html#cb15-8" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="rstudio.html#cb15-9" tabindex="-1"></a><span class="fu">plot</span>(sleep<span class="sc">$</span>group, sleep<span class="sc">$</span>extra, </span>
+<span id="cb15-10"><a href="rstudio.html#cb15-10" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Treatment&quot;</span>, </span>
+<span id="cb15-11"><a href="rstudio.html#cb15-11" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">&quot;Hours of Sleep&quot;</span>, </span>
+<span id="cb15-12"><a href="rstudio.html#cb15-12" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">&quot;Effect of Treament on Sleep Duration&quot;</span>)  </span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-25"></span>
+<img src="rintro_demo_files/figure-html/unnamed-chunk-25-1.png" alt="Generic Boxplot with appropriate labelling" width="672" />
+<p class="caption">
+Figure 2.5: Generic Boxplot with appropriate labelling
+</p>
+</div>
+<p>This plot is more descriptive and also suggests a difference between the two groups. But is this difference meaningful? Later in the course, we’ll learn how to evaluate whether differences like these are statistically significant using inferential statistical tests.</p>
+</div>
+<div id="saving-the-plot" class="section level3 hasAnchor" number="2.9.3">
+<h3><span class="header-section-number">2.9.3</span> Saving the Plot<a href="rstudio.html#saving-the-plot" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Now, let’s take this plot and save it to a PDF so that we can share our results with others. The standard way of doing this in R is a bit cumbersome. We have to tell R that we are about to create a plot that we want to make into a PDF. Then we have to generate the plot. Then we have to tell R we are done with creating the PDF. We’ll learn a much simpler way to do this later on in the course, but this will do for now.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="rstudio.html#cb16-1" tabindex="-1"></a><span class="fu">pdf</span>(<span class="at">file =</span> <span class="st">&quot;myplot.pdf&quot;</span>) <span class="co">#Tells R that we will create a pdf file called &quot;my_plot&quot; in our working directory</span></span>
+<span id="cb16-2"><a href="rstudio.html#cb16-2" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="rstudio.html#cb16-3" tabindex="-1"></a><span class="fu">plot</span>(sleep<span class="sc">$</span>group, sleep<span class="sc">$</span>extra, <span class="at">xlab =</span> <span class="st">&quot;Treatment&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Hours of Sleep&quot;</span>, <span class="at">main =</span> <span class="st">&quot;Effect of Treament on Sleep Duration&quot;</span>)  <span class="co">#this will save the plot to our pdf</span></span>
+<span id="cb16-4"><a href="rstudio.html#cb16-4" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="rstudio.html#cb16-5" tabindex="-1"></a></span>
+<span id="cb16-6"><a href="rstudio.html#cb16-6" tabindex="-1"></a><span class="fu">dev.off</span>() <span class="co">#this tells R that we are done with adding stuff to our PDF</span></span></code></pre></div>
+<pre><code>## png 
+##   2</code></pre>
+<p>Go to the files pane, and open up the pdf “myplot.pdf”. It should be in your working directory. Open up the PDF and have a look at your graph<a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a>.</p>
+</div>
+<div id="comments" class="section level3 hasAnchor" number="2.9.4">
+<h3><span class="header-section-number">2.9.4</span> Comments<a href="rstudio.html#comments" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>You might have noticed that I wrote several lines of text with a <strong><code>#</code></strong> before them. These are known as comments. Comments are pieces of text that R ignores - they are not executed as part of the code.</p>
+<p>We create comments using the <strong><code>#</code></strong> symbol. This tells R to ignore everything that comes <strong>after</strong> the <code>#</code> on the same line.</p>
+<p>Comments are fundamental to writing clear and understandable code, as they can serve a variety of purposes. In the figure below, you can see four different types of comments</p>
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-27"></span>
+<img src="img/03-comments.png" alt="Four Examples of Comments Use"  />
+<p class="caption">
+Figure 2.6: Four Examples of Comments Use
+</p>
+</div>
+<ol style="list-style-type: decimal">
+<li><p><strong>Provide an Introduction</strong>: This comments provides clear information on what the script is doing, what data it is doing it on (sleep dataset), and who wrote the script. Introduction comments help orient and provide context for anyone reviewing or trying to apply your code to their own data, making it significantly easier to understand what is going on.</p></li>
+<li><p><strong>Structure Your Script</strong>: This comment structures the format of the script by providing headings or steps. Again, this makes it significantly easier to understand what is going on.</p></li>
+<li><p><strong>Disable Code Temporarily</strong>: This comments disables the code <strong><code>summary(sleep)</code></strong>, so it will not be executed in R. Remember, any piece of information that placed after a <code>#</code> and on the same line will be ignored by R. But why would we want to disable code? In this case, it’s because we do not need the <strong><code>summary(sleep)</code></strong> right now, but we keep it there in case it is useful later on. There are also other reasons why we would want to disable code, such as: assessing whether the code is causing an error in our script, if the code takes a long time to run and we do not need it right now, or if we just want to skip that line of code for now.</p></li>
+<li><p><strong>Explain Specific Lines of Code</strong>: This comments provides some context or information on what a specific line of code is doing, namely, what the <strong><code>aggregate()</code></strong> function does. Again, this is really useful, particularly if you are using functions that are not well-known.</p></li>
+</ol>
+</div>
+<div id="why-comments-are-important" class="section level3 hasAnchor" number="2.9.5">
+<h3><span class="header-section-number">2.9.5</span> Why Comments Are Important<a href="rstudio.html#why-comments-are-important" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Writing comments is like leaving notes for your future self (or for others working with your code). Imagine this scenario: you spend weeks creating a detailed R script to clean a messy dataset and run several analyses. Months later, a reviewer or your supervisor asks you to change your statistical approach. You go back to your script, reopen it, and realise you have forgotten what most of your code is doing! Without comments, you may spend days/hours trying to understand your own work.</p>
+<p>By including comments, you save time and frustration. Additionally, comments help you solidify your understanding by requiring you to explain your code as you write it.</p>
+</div>
+<div id="best-practices-for-comments" class="section level3 hasAnchor" number="2.9.6">
+<h3><span class="header-section-number">2.9.6</span> Best Practices for Comments<a href="rstudio.html#best-practices-for-comments" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li><p>Comment frequently: It’s better to over-comment than to leave yourself guessing later.</p></li>
+<li><p>Keep comments concise but clear: Avoid overly verbose comments that are harder to read.</p></li>
+<li><p>Update comments if you change your code: Outdated comments can be misleading.</p></li>
+<li><p>Use comments to break your script into logical sections.</p></li>
+</ul>
+</div>
+</div>
+<div id="summary" class="section level2 hasAnchor" number="2.10">
+<h2><span class="header-section-number">2.10</span> Summary<a href="rstudio.html#summary" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>There we have it! That completes our first session with R and RStudio. Today was more about getting to grips with the software R and RStudio, but we still got our first pieces of code written. Hopefully, it’s given you a tiny glimpse into what R can do.</p>
+<p>In the next two sessions, we will learn basic programming concepts that will help you use R effectively, learn how to import data in R, and learn how to run descriptive statistics.</p>
+</div>
+<div id="glossary" class="section level2 hasAnchor" number="2.11">
+<h2><span class="header-section-number">2.11</span> Glossary<a href="rstudio.html#glossary" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>This glossary defines key terms introduced in Chapter 2.</p>
+<table>
+<colgroup>
+<col width="30%" />
+<col width="69%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Comment</td>
+<td>Text in an R script that is ignored by R. Comments are preceded by the <code>#</code> symbol and are used to add explanations, headings, or disable code temporarily.</td>
+</tr>
+<tr class="even">
+<td>Console</td>
+<td>The interactive interface in RStudio where you can type and execute R commands and see their immediate output.</td>
+</tr>
+<tr class="odd">
+<td>Environment Pane</td>
+<td>The pane in RStudio that displays information about data sets, variables, and the history of R commands used in the current R session.</td>
+</tr>
+<tr class="even">
+<td>Files Pane</td>
+<td>The pane in RStudio that displays the files and folders in your current working directory, as well as other useful tabs like Plots, Packages, and Help.</td>
+</tr>
+<tr class="odd">
+<td>Function</td>
+<td>A fundamental programming concept in R, representing a reusable block of code that performs a specific task. Functions are like verbs in English; they describe actions.</td>
+</tr>
+<tr class="even">
+<td>R</td>
+<td>A programming language and environment for statistical analysis and data visualization.</td>
+</tr>
+<tr class="odd">
+<td>R Project</td>
+<td>An environment created in RStudio that groups together input files, code, and outputs. It helps organize and manage your work in a specific directory.</td>
+</tr>
+<tr class="even">
+<td>RStudio</td>
+<td>An integrated development environment (IDE) for R, providing a user-friendly interface and tools for coding, data analysis, and visualization.</td>
+</tr>
+<tr class="odd">
+<td>Script</td>
+<td>A file containing a sequence of R commands that can be saved, executed, and reused.</td>
+</tr>
+<tr class="even">
+<td>Source Pane</td>
+<td>The pane in RStudio where you can write and edit R scripts.</td>
+</tr>
+<tr class="odd">
+<td>Term</td>
+<td>Definition</td>
+</tr>
+<tr class="even">
+<td>Working Directory</td>
+<td>The directory or folder on your computer where R is currently operating. It is important for managing file paths and organizing project files.</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="footnotes">
+<hr />
+<ol start="1">
+<li id="fn1"><p>There are always tradeoffs in selecting a language. Many programming concepts are easier to grasp in Python than in R. Similarly, there is a lot of resources available for conducting machine-learning analysis in Python.</p>
+<p>But if you are goal is conduct data cleaning, analysis, visualization, and reporting, then R is a excellent choice. The good thing is that once you achieve a certain level of competency in one programming language, you will find it significantly easier to pick up a following one.<a href="rstudio.html#fnref1" class="footnote-back">↩︎</a></p></li>
+<li id="fn2"><p>This is a fairly generic type of graph offered by base R. During the course we will looking at ways we can create “sexier” and more APA friendly type of graphs. But for one line of code, it’s not bad!<a href="rstudio.html#fnref2" class="footnote-back">↩︎</a></p></li>
+</ol>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="index.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="programming1.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/cjvanlissa/gitbook-demo/edit/master/02-rstudio.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["rintro_demo.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>
